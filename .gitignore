@@ -1,0 +1,4 @@
+node_modules/
+bookease-data.json
+bookease-data.json.tmp
+.env

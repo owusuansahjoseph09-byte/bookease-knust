@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: bookease-knust
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: bookease-db
+          property: connectionString
+      - key: ADMIN_SIGNUP_CODE
+        sync: false
+      - key: PGSSL
+        value: "true"
+
+databases:
+  - name: bookease-db
+    plan: basic-256mb
