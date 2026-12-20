@@ -1,19 +1,18 @@
 # BookEase for KNUST
 
-## Deploy
+## Deploy on Vercel (free demo setup)
 
-This is a Node.js web service with a PostgreSQL database. A static-only upload (including Netlify Drop) cannot run the API.
+BookEase uses a Node.js/Express backend and PostgreSQL. Vercel can host the Express app as a Function. Neon provides a separate free PostgreSQL database; each Neon Free project currently includes 1 GB storage and 100 compute hours per month, subject to its limits.
 
-1. Push this folder to a private GitHub repository.
-2. Create a managed PostgreSQL database with your host and copy its connection URL.
-3. Create a Node web service from the repository. Build command: `npm install`. Start command: `npm start`.
-4. Set `DATABASE_URL` to the database connection URL and set `ADMIN_SIGNUP_CODE` to a long, private invite value. Set `PGSSL=true` if your database provider requires TLS.
-5. Deploy and open the public web service URL. The app creates the tables and seeds sample providers at startup.
-6. Sign up as administrator with the invite code. Share the site URL with students; they sign up as students without the code.
+1. In Vercel, choose **Add New → Project** and import the private GitHub repo `owusuansahjoseph09-byte/bookease-knust`. If Vercel asks for access, allow it to see that repository.
+2. Create a PostgreSQL project on Neon. Choose Frankfurt to match BookEase's Vercel Function region (`fra1`). In Neon, open **Connect** and copy the pooled connection string.
+3. In Vercel, open the BookEase project → **Settings → Environment Variables**. Add `DATABASE_URL` and paste the Neon pooled connection string. Add `ADMIN_SIGNUP_CODE` with a private invite phrase. Apply these to **Production** and save.
+4. In Vercel, open **Deployments** and redeploy the latest commit. The backend creates its tables and starter service listings on its first database connection.
+5. Open the deployment URL, choose **Sign up → Administrator**, and enter the invite phrase. Share the URL with classmates; they sign up as students without the invite phrase.
 
-Never commit the database URL or admin invite code. Server-side sessions expire after seven days. Passwords are derived with scrypt, admin endpoints enforce roles, and students can only view or cancel their own bookings.
+Keep `DATABASE_URL` and `ADMIN_SIGNUP_CODE` out of GitHub. If the page reports that `DATABASE_URL` is missing, add it under the Vercel project's production environment variables and redeploy. Server-side sessions expire after seven days. Passwords are derived with scrypt, admin endpoints enforce roles, and students can only view or cancel their own bookings.
 
-For Render, connect a PostgreSQL database and a Node web service; add the database URL and invite code in the service's Environment page. The web service listens on the injected `PORT`. Render's default filesystem is ephemeral, but this app stores the authoritative records in PostgreSQL.
+Vercel Hobby and Neon Free have usage limits. Neon Free databases pause after inactivity and resume on the next request. See the current [Vercel Hobby limits](https://vercel.com/docs/plans/hobby) and [Neon Free plan details](https://neon.com/docs/introduction/plans).
 
 ## Local development
 

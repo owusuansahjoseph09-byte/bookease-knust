@@ -1,12 +1,12 @@
 const crypto = require('node:crypto');
 const express = require('express');
+const path = require('node:path');
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 const { Pool } = require('pg');
 
 const app = express();
-const port = Number(process.env.PORT || 3000);
-const pool = new Pool({ connectionString: process.env.DATABASE_URL, ssl: process.env.PGSSL === 'true' ? {rejectUnauthorized:false} : undefined });
+const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 5, idleTimeoutMillis: 10000 });
 const seed = [
 {id:'golden-hour',name:'KNUST Lens Studio',category:'Photography',price:120,location:'Commercial Area · near Republic Hall',rating:4.9,image:'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=85',about:'Portraits, graduation photos and campus event coverage for the KNUST community.',services:[['Portrait session',150,'45 min'],['Graduation photos',220,'60 min'],['Quick headshot',120,'20 min']]},
 {id:'the-curl-room',name:'Republic Hall Salon',category:'Salons',price:85,location:'Commercial Area · near Republic Hall',rating:4.8,image:'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=85',about:'A relaxed salon serving students around KNUST, with cuts and healthy hair care.',services:[['Wash & style',120,'45 min'],['Haircut',85,'30 min'],['Braids consultation',50,'20 min']]},
@@ -37,14 +37,18 @@ app.get('/api/bookings/mine',auth,roleRequired('student'),asyncRoute(async(req,r
 app.post('/api/bookings',auth,roleRequired('student'),asyncRoute(async(req,res)=>{const {providerId,serviceName,date,time,note=''}=req.body||{};const {rows}=await pool.query('SELECT * FROM providers WHERE id=$1 AND active=TRUE',[providerId]);const provider=rows[0];if(!provider)return res.status(404).json({error:'Provider not found.'});const services=typeof provider.services==='string'?JSON.parse(provider.services):provider.services,service=services.find(s=>s[0]===serviceName);if(!service)return res.status(400).json({error:'Choose a listed service.'});if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||date<new Date().toISOString().slice(0,10))return res.status(400).json({error:'Choose a current or future date.'});if(!['9:00 AM','10:00 AM','11:00 AM','1:00 PM','2:00 PM','3:00 PM'].includes(time))return res.status(400).json({error:'Choose a listed time.'});const reference='BK-'+crypto.randomBytes(4).toString('hex').toUpperCase();try{await pool.query("INSERT INTO bookings(reference,student_id,provider_id,service_name,price,date,time,note) VALUES($1,$2,$3,$4,$5,$6,$7,$8)",[reference,req.user.id,providerId,service[0],service[1],date,time,String(note).slice(0,1000)]);res.status(201).json({reference,status:'Confirmed'})}catch(e){if(e.code==='23505')return res.status(409).json({error:'That time is already booked. Choose another slot.'});throw e}}));
 app.patch('/api/bookings/:reference/cancel',auth,asyncRoute(async(req,res)=>{const {rows}=await pool.query('SELECT student_id FROM bookings WHERE reference=$1',[req.params.reference]);if(!rows[0])return res.status(404).json({error:'Booking not found.'});if(req.user.role!=='admin'&&rows[0].student_id!==req.user.id)return res.status(403).json({error:'You cannot change this booking.'});await pool.query("UPDATE bookings SET status='Cancelled' WHERE reference=$1",[req.params.reference]);res.json({ok:true})}));
 app.use('/api',(req,res)=>res.status(404).json({error:'API endpoint not found.'}));
-app.use(express.static(__dirname,{dotfiles:'ignore'}));
+app.use(express.static(path.join(__dirname,'public'),{dotfiles:'ignore'}));
 app.use((error,req,res,next)=>{console.error(error);res.status(500).json({error:'Unexpected server error.'})});
-async function start(){if(!process.env.DATABASE_URL)throw new Error('DATABASE_URL is required.');for(const statement of [
+async function initialize(){if(!process.env.DATABASE_URL)throw new Error('DATABASE_URL is required.');for(const statement of [
 `CREATE EXTENSION IF NOT EXISTS pgcrypto`,
 `CREATE TABLE IF NOT EXISTS users(id UUID PRIMARY KEY DEFAULT gen_random_uuid(),name TEXT NOT NULL,email TEXT NOT NULL UNIQUE,phone TEXT NOT NULL DEFAULT '',password_hash TEXT NOT NULL,role TEXT NOT NULL CHECK(role IN ('student','admin')),created_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`,
 `CREATE TABLE IF NOT EXISTS sessions(token_hash TEXT PRIMARY KEY,user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,expires_at TIMESTAMPTZ NOT NULL)`,
 `CREATE TABLE IF NOT EXISTS providers(id TEXT PRIMARY KEY,name TEXT NOT NULL,category TEXT NOT NULL,price INTEGER NOT NULL DEFAULT 0,location TEXT NOT NULL,rating REAL NOT NULL DEFAULT 0,image TEXT NOT NULL,about TEXT NOT NULL,services JSONB NOT NULL,active BOOLEAN NOT NULL DEFAULT TRUE)`,
 `CREATE TABLE IF NOT EXISTS bookings(id BIGSERIAL PRIMARY KEY,reference TEXT UNIQUE NOT NULL,student_id UUID NOT NULL REFERENCES users(id),provider_id TEXT NOT NULL REFERENCES providers(id),service_name TEXT NOT NULL,price INTEGER NOT NULL,date DATE NOT NULL,time TEXT NOT NULL,note TEXT NOT NULL DEFAULT '',status TEXT NOT NULL DEFAULT 'Confirmed' CHECK(status IN ('Confirmed','Cancelled')),created_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`,
 `CREATE UNIQUE INDEX IF NOT EXISTS bookings_active_slot ON bookings(provider_id,date,time) WHERE status='Confirmed'`
-])await pool.query(statement);for(const p of seed)await pool.query('INSERT INTO providers(id,name,category,price,location,rating,image,about,services) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb) ON CONFLICT(id) DO NOTHING',[p.id,p.name,p.category,p.price,p.location,p.rating,p.image,p.about,JSON.stringify(p.services)]);app.listen(port,'0.0.0.0',()=>console.log(`BookEase listening on ${port}`))}
-start().catch(error=>{console.error('BookEase startup failed:',error.message);process.exit(1)});
+])await pool.query(statement);for(const p of seed)await pool.query('INSERT INTO providers(id,name,category,price,location,rating,image,about,services) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb) ON CONFLICT(id) DO NOTHING',[p.id,p.name,p.category,p.price,p.location,p.rating,p.image,p.about,JSON.stringify(p.services)])}
+let ready;
+app.use(asyncRoute(async(req,res,next)=>{ready ||= initialize();await ready;next()}));
+module.exports = app;
+
+
