@@ -54,3 +54,13 @@ CREATE TABLE IF NOT EXISTS bookings (
 
 CREATE UNIQUE INDEX IF NOT EXISTS bookings_active_slot
   ON bookings(provider_id, date, time) WHERE status = 'Confirmed';
+
+CREATE TABLE IF NOT EXISTS contact_messages (
+  id BIGSERIAL PRIMARY KEY,
+  name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  topic TEXT NOT NULL,
+  message TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'New' CHECK (status IN ('New', 'Read')),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
