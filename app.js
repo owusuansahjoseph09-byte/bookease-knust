@@ -44,7 +44,7 @@ function watchHeroHeadline(){
     const green=new MeshPhysicalMaterial({color:0x277c75,metalness:.2,roughness:.23,clearcoat:.8,clearcoatRoughness:.16}),ink=new MeshPhysicalMaterial({color:0x253337,metalness:.12,roughness:.29,clearcoat:.7,clearcoatRoughness:.18});
     const opts={font,depth:compact?.11:.17,bevelEnabled:true,bevelThickness:compact?.025:.035,bevelSize:compact?.018:.025,bevelSegments:compact?1:3,curveSegments:compact?3:6,steps:1};
     const addLine=(text,size,y,material)=>{const geo=new TextGeometry(text,{...opts,size});geo.computeBoundingBox();geo.translate(-geo.boundingBox.min.x,0,0);const mesh=new Mesh(geo,material);mesh.position.set(-1.92,y,0);mesh.castShadow=true;mesh.receiveShadow=true;group.add(mesh)};
-    addLine('Welcome!',compact?.82:1.08,.53,green);addLine('Your next appointment is',compact?.35:.46,-.08,ink);addLine('just a few clicks away',compact?.35:.46,-.49,ink);
+    addLine('Welcome!',.82,.53,green);addLine('Your next appointment is',.35,-.08,ink);addLine('just a few clicks away',.35,-.49,ink);
     const shadow=new Mesh(new PlaneGeometry(5.6,1.45),new ShadowMaterial({opacity:.14}));shadow.position.set(0,-.79,-.4);shadow.receiveShadow=true;scene.add(shadow);
     const resize=()=>{const r=heading.getBoundingClientRect();if(!r.width||!r.height)return;renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.fov=compact?37:32;camera.updateProjectionMatrix()};const observer=new ResizeObserver(resize);observer.observe(heading);resize();
     const pointer={x:0,y:0};heading.addEventListener('pointermove',e=>{const r=heading.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width-.5);pointer.y=((e.clientY-r.top)/r.height-.5)});heading.addEventListener('pointerleave',()=>{pointer.x=0;pointer.y=0});
