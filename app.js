@@ -37,7 +37,7 @@ function watchHeroHeadline(){
   const start=async()=>{try{
     const [{Scene,PerspectiveCamera,WebGLRenderer,Group,Mesh,ExtrudeGeometry,Shape,MeshPhysicalMaterial,AmbientLight,DirectionalLight,PointLight,PlaneGeometry,ShadowMaterial,Color,MathUtils},{FontLoader},{TextGeometry}]=await Promise.all([import('three'),import('three/addons/loaders/FontLoader.js'),import('three/addons/geometries/TextGeometry.js')]);
     if(!heading.isConnected)return;const canvas=heading.querySelector('.headline-canvas'),fallback=heading.querySelector('.headline-fallback');
-    const scene=new Scene();scene.background=null;const camera=new PerspectiveCamera(32,1,.1,100);camera.position.set(0,0,9);camera.lookAt(0,0,0);
+    const scene=new Scene();scene.background=null;const camera=new PerspectiveCamera(32,1,.1,100);camera.position.set(0,0,3.6);camera.lookAt(0,0,0);
     const compact=matchMedia('(max-width: 600px)').matches;const renderer=new WebGLRenderer({canvas,alpha:true,antialias:!compact,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,compact?1.25:1.7));renderer.setClearColor(0x000000,0);renderer.outputColorSpace='srgb';renderer.shadowMap.enabled=true;renderer.shadowMap.type=1;
     scene.add(new AmbientLight(0xffffff,compact?2.0:1.45));const key=new DirectionalLight(0xffffff,compact?3.0:4.1);key.position.set(-3,5,7);key.castShadow=!compact;scene.add(key);const fill=new PointLight(0xb8e8dc,compact?2.1:2.7,18);fill.position.set(4,1,5);scene.add(fill);
     const group=new Group();scene.add(group);const font=await new FontLoader().loadAsync('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/fonts/helvetiker_bold.typeface.json');
