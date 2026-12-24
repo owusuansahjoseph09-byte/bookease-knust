@@ -48,7 +48,7 @@
 
 .hero-headline{position:relative;isolation:isolate;min-height:2.05em;display:flex;align-items:center;margin:0 0 19px;max-width:620px;perspective:900px;transform-style:preserve-3d}
 .hero-headline .headline-fallback{position:relative;z-index:1;display:flex;flex-direction:column;gap:.025em;transition:opacity .35s ease}
-.hero-headline .headline-welcome{display:block;color:var(--teal);font:900 clamp(52px,7vw,84px)/.98 Manrope,sans-serif;letter-spacing:-.075em;text-shadow:0 1px 0 #216b65,0 2px 0 #1d625d,0 3px 0 #195953,0 5px 12px #1c4e4829;transform:translateZ(22px)}
+.hero-headline .headline-welcome{display:block;color:var(--teal);font:400 clamp(64px,8.4vw,96px)/.94 'Metal Mania',system-ui,sans-serif;letter-spacing:0;text-shadow:0 1px 0 #216b65,0 2px 0 #1d625d,0 3px 0 #195953,0 5px 12px #1c4e4829;transform:translateZ(22px)}
 .hero-headline .headline-copy{display:block;color:var(--ink);font:900 clamp(32px,4.55vw,55px)/1.02 Manrope,sans-serif;letter-spacing:-.065em;text-shadow:0 1px 0 #1e292b,0 2px 0 #1a2426,0 4px 10px #25333725;transform:translateZ(12px)}
 .headline-canvas{position:absolute;inset:-8% -3%;width:106%;height:116%;z-index:2;opacity:0;pointer-events:none;transition:opacity .45s ease}
 .headline-canvas.is-ready{opacity:1}.headline-fallback.is-rendered{opacity:0}
@@ -56,3 +56,10 @@
 .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 @media(max-width:760px){.hero-headline{min-height:0;margin-bottom:19px}.hero-headline .headline-welcome{font-size:clamp(49px,13vw,76px)}.hero-headline .headline-copy{font-size:clamp(32px,8.4vw,47px)}.headline-canvas{inset:-8% -2%;width:104%;height:116%}}
 
+.hero-headline .headline-fallback{transform-style:preserve-3d;transform:perspective(900px) rotateX(var(--headline-tilt-x,0deg)) rotateY(var(--headline-tilt-y,0deg));animation:headline-fly-in .85s cubic-bezier(.2,.8,.2,1) both,headline-float 5.2s ease-in-out .85s infinite}
+@keyframes headline-fly-in{from{opacity:0;scale:.84;rotate:-2deg}to{opacity:1;scale:1;rotate:0deg}}
+@keyframes headline-float{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.hero-headline .headline-welcome{position:relative;z-index:3}
+.hero-headline .headline-fallback.is-rendered{opacity:1;z-index:3}
+.hero-headline .headline-fallback.is-rendered .headline-copy{opacity:0}
+@media(max-width:760px){.hero-headline .headline-welcome{font-size:clamp(62px,15vw,88px)}}
