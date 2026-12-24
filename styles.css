@@ -70,4 +70,4 @@
 @media(max-width:600px){.how{padding:30px 16px}.how h2{font-size:26px}.how li{padding-left:56px}}
 
 /* Scroll-linked calendar stage */
-:root{--bg:#fff}.app-shell{position:relative;background:#fff}#calendar-motion{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}.app-shell>header,.app-shell>main,.app-shell>footer{position:relative;z-index:2;background:transparent}.app-shell>main{min-height:40vh}body{background:#fff}.crest-platform{background:#fff}.how{background:#fff}@media(max-width:760px){#calendar-motion{opacity:.86}.app-shell{padding-inline:18px}}
+:root{--bg:#fff}.app-shell{position:relative;background:#fff}#calendar-motion{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}.app-shell>header,.app-shell>main,.app-shell>footer{position:relative;z-index:2;background:transparent}.app-shell>main{min-height:40vh}body{background:#fff}.crest-platform{background:#fff}.how{background:transparent}@media(max-width:760px){#calendar-motion{opacity:.86}.app-shell{padding-inline:18px}}
