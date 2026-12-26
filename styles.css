@@ -208,3 +208,9 @@ footer{border-top-color:#ffffff4d;color:#d6dddb}
 .panel,.filters,.provider-card,.service-card,.category-card,.step-card,.info-card,.price-provider,.contact-form-card,.signup-card,.admin-side,.admin-card{color:#253337}
 .admin-side{background:#fff}
 html[data-theme="dark"] .signup-intro>.muted,html[data-theme="dark"] .login-story>p:not(.eyebrow){color:#718087}
+
+
+/* Keep the supplied white grid visible while protecting text contrast. */
+body{background-image:linear-gradient(rgba(0,0,0,.58),rgba(0,0,0,.58)),url("site-grid-background.png");background-position:center top,center top;background-repeat:no-repeat,no-repeat;background-size:100% 100vh,100% 100vh}
+html[data-theme="dark"] body{background-image:linear-gradient(rgba(0,0,0,.58),rgba(0,0,0,.58)),url("site-grid-background.png")!important;background-position:center top,center top;background-repeat:no-repeat,no-repeat;background-size:100% 100vh,100% 100vh}
+.desktop-nav a,.footer-links a,.hero-headline .headline-welcome,.hero-headline .headline-copy,.section-heading h2,.page>.page-title,.detail-copy h1,.info-hero h1,.admin-top h1,.faq-section h2,.how h2,.how h3{text-shadow:0 1px 3px #000}
