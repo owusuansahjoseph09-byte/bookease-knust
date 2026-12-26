@@ -106,3 +106,10 @@ html[data-theme="dark"] .app-shell{background:#172421}
 html[data-theme="dark"] .brand{color:#eaf4f1}
 html[data-theme="dark"] .hero-copy{color:#c3d2ce}
 html[data-theme="dark"] .hero-headline .headline-copy{color:#eaf4f1;text-shadow:0 1px 0 #c5d8d3,0 2px 0 #aec4be,0 4px 14px #0008}
+
+.calendar-photo-object{position:absolute;z-index:1;top:8px;left:50%;width:min(66%,310px);height:250px;object-fit:cover;object-position:66% 58%;border:1px solid #ffffff50;border-radius:19px;box-shadow:0 24px 48px #101a1835;transform:translateX(-50%) rotateY(-8deg) rotateX(2deg);transform-style:preserve-3d;backface-visibility:hidden}
+.crest-home-hero .crest-platform{z-index:3}
+.calendar-month-panel{transform-style:preserve-3d;transform-origin:left center;backface-visibility:hidden;perspective:1200px;overflow:hidden}
+.month-photo-stage{height:155px;overflow:hidden;position:relative;margin:0 0 17px;border-radius:14px;background:#1b1d1d;box-shadow:0 14px 25px #18232021;transform:perspective(900px) rotateX(1deg)}
+.month-photo-stage img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 61%;transform:scale(1.04);filter:contrast(1.04)}
+@media(max-width:760px){.calendar-photo-object{width:min(83%,300px);height:225px;top:8px;object-position:65% 58%}.month-photo-stage{height:125px}}
