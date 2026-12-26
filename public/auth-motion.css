@@ -40,3 +40,10 @@ html[data-theme="dark"] body.auth-mode{background-image:radial-gradient(ellipse 
 html[data-theme="dark"] .auth-mode #app .signup-intro:not(:has(.signup-campus-art)):after{background-color:#192522}
 @media(max-width:760px){.auth-mode #app .signup-intro:not(:has(.signup-campus-art)){min-height:205px;padding-right:98px}.auth-mode #app .signup-intro:not(:has(.signup-campus-art)):after{display:block;right:0;top:10px;width:96px;height:96px;border-width:4px;box-shadow:0 17px 28px #193c3528,0 0 0 8px #277c750e}.auth-mode #app .signup-intro:not(:has(.signup-campus-art)) h1{max-width:calc(100% - 2px);font-size:clamp(25px,7vw,30px)}.auth-mode #app .signup-benefits>div{animation-delay:0s}.auth-mode #app .signup-page:has(.login-card) .login-card:after{right:19px;top:16px;width:63px;height:63px}.auth-mode #app .signup-page:has(.login-card) .login-card{padding-top:98px}}
 @media(prefers-reduced-motion:reduce){.auth-mode #app .signup-intro,.auth-mode #app .login-story,.auth-mode #app .signup-card,.auth-mode #app .login-card,.auth-mode #app .signup-card>.brand .brand-icon,.auth-mode #app .login-story>.brand .brand-icon,.auth-mode #app .signup-campus-art,.auth-mode #app .login-art,.auth-mode #app .campus-sun,.auth-mode #app .login-art-sun,.auth-mode #app .campus-tree,.auth-mode #app .login-art-building,.auth-mode #app .campus-art-label,.auth-mode #app .login-place-row,.auth-mode #app .signup-benefits>div,.auth-mode #app .signup-tabs,.auth-mode #app .signup-intro:after{animation:none!important;transition:none!important;opacity:1;transform:none}}
+
+/* Final auth contrast rules load after the animation stylesheet. */
+#app .login-card{background:#17171f!important;color:#f5f6f8!important;border:1px solid #4a4a58!important;box-shadow:0 24px 65px #0009!important}
+#app .login-card h2,#app .login-card .field label,#app .login-card .login-card-step,#app .login-card .login-divider{color:#f3f4f7!important}
+#app .login-card .login-card-step{color:#9bd8cf!important}
+#app .login-card .login-create-account{background:#25252f!important;color:#f3f4f7!important;border-color:#5a5a66!important}
+#app .login-card .login-create-account span{color:#71cabb!important}
