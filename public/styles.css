@@ -327,7 +327,7 @@ html[data-theme="dark"] .signup-intro{background:transparent!important;color:#f2
 /* One light theme with the supplied grid carried through header and footer. */
 :root{color-scheme:light;--ink:#253337;--muted:#65757b;--line:#dbe4e2;--paper:#fff;--bg:#f6f9f8;--teal:#277c75;--teal-dark:#206861;--mint:#e5f1ef;--shadow:0 14px 38px #1b343018}
 body{position:relative;isolation:isolate;background:#f6f9f8!important;color:#253337!important}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:url("site-grid-background.png");background-position:center top;background-repeat:no-repeat;background-size:100% 100vh;filter:invert(1);opacity:.36}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:url("site-grid-background.png");background-position:center top;background-repeat:no-repeat;background-size:100% 100vh;filter:invert(1);opacity:.2}
 .app-shell,html[data-theme="dark"] .app-shell{position:relative;z-index:1;background:transparent!important}
 .app-shell>header,.app-shell>main,.app-shell>footer,#app{background:transparent!important}
 .topbar{background:transparent!important;border-bottom:1px solid #25333732!important;backdrop-filter:none}
@@ -340,7 +340,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .site-search input{color:#253337!important}.site-search input::placeholder{color:#68777c!important}
 .site-search button{background:#e5f1ef!important;color:#206861!important}
 .menu-button{background:#ffffffd9!important;border-color:#cbd7d4!important;color:#253337!important}
-.page{position:relative;isolation:isolate;background-color:#ffffffa6!important;background-image:linear-gradient(#ffffffa6,#ffffffa6),url("site-grid-background.png")!important;background-position:center top,center top;background-repeat:no-repeat,no-repeat;background-size:100% 100vh,100% 100vh;background-attachment:fixed;border:1px solid #d8e2e0;border-radius:18px;padding-left:clamp(14px,2vw,24px);padding-right:clamp(14px,2vw,24px);color:#253337!important;box-shadow:0 15px 38px #20393712}
+.page{position:relative;isolation:isolate;background-color:#ffffffd6!important;background-image:linear-gradient(#ffffffd6,#ffffffd6),url("site-grid-background.png")!important;background-position:center top,center top;background-repeat:no-repeat,no-repeat;background-size:100% 100vh,100% 100vh;background-attachment:fixed;border:1px solid #d8e2e0;border-radius:18px;padding-left:clamp(14px,2vw,24px);padding-right:clamp(14px,2vw,24px);color:#253337!important;box-shadow:0 15px 38px #20393712}
 .page h1,.page h2,.page h3{color:#253337!important;text-shadow:none!important}
 .page .muted,.page .section-heading p,.page .detail-copy>p,.page .info-hero>p:not(.eyebrow){color:#65757b!important}
 .hero-headline .headline-welcome{color:#277c75!important;text-shadow:none!important}
@@ -362,3 +362,7 @@ footer{background:transparent!important;border-top-color:#25333732!important;col
 html[data-theme="dark"] body{background:#f6f9f8!important;color:#253337!important}
 html[data-theme="dark"] .topbar,html[data-theme="dark"] footer{background:transparent!important;border-color:#25333732!important}
 html[data-theme="dark"] .desktop-nav a,html[data-theme="dark"] .footer-links a{color:#253337!important}
+
+/* Smooth route changes across student and admin pages. */
+#app.page-route-enter{animation:page-route-enter .34s cubic-bezier(.2,.72,.22,1) both;transform-origin:50% 14%}
+@keyframes page-route-enter{0%{opacity:0;transform:translate3d(0,12px,0);filter:blur(1.5px)}68%{opacity:1;transform:translate3d(0,-1px,0);filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
