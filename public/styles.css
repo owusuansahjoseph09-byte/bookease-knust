@@ -163,8 +163,8 @@ html[data-theme="dark"] .hero-headline .headline-copy{color:#eaf4f1;text-shadow:
 @media(prefers-reduced-motion:reduce){.hero-headline .headline-welcome{animation:none;will-change:auto}}
 /* KNUST crest motion: the flame flickers and both eagle wings lift subtly. */
 .eagle-wing-layer{transform-box:view-box}
-.eagle-wing-left{transform-origin:62px 147px;animation:knust-wing-left 3.6s ease-in-out infinite}
-.eagle-wing-right{transform-origin:68px 147px;animation:knust-wing-right 3.6s ease-in-out infinite}
+.eagle-wing-left{transform-origin:62px 147px;animation:none!important}
+.eagle-wing-right{transform-origin:68px 147px;animation:none!important}
 @keyframes knust-wing-left{0%,100%{transform:rotate(0deg)}42%,58%{transform:rotate(2.4deg)}}
 @keyframes knust-wing-right{0%,100%{transform:rotate(0deg)}42%,58%{transform:rotate(-2.4deg)}}
 .signup-campus-art.signup-crest-stage{height:245px;position:relative;overflow:hidden;margin:25px 0 0;border:1px solid #dbe8e5;border-radius:22px;background:radial-gradient(circle at 50% 44%,#fff 0%,#f5faf8 65%,#e9f2ef 100%);display:grid;place-items:center;box-shadow:0 16px 34px #193c3512}
@@ -184,8 +184,8 @@ html[data-theme="dark"] .hero-headline .headline-copy{color:#eaf4f1;text-shadow:
 .signup-crest-platform{width:min(76%,340px)}
 .signup-crest-platform .crest-art{width:92%;height:92%}
 .eagle-wing-layer{transform-box:view-box;will-change:transform}
-.eagle-wing-left{transform-origin:62px 147px;animation:knust-wing-left 2.55s ease-in-out infinite!important}
-.eagle-wing-right{transform-origin:68px 147px;animation:knust-wing-right 2.85s ease-in-out infinite!important}
+.eagle-wing-left{transform-origin:62px 147px;animation:none!important}
+.eagle-wing-right{transform-origin:68px 147px;animation:none!important}
 @keyframes knust-wing-left{0%,100%{transform:translateY(0) rotate(0deg)}22%{transform:translateY(-3px) rotate(12deg)}38%{transform:translateY(-1px) rotate(6deg)}52%{transform:translateY(-4px) rotate(15deg)}68%{transform:translateY(-1px) rotate(7deg)}84%{transform:translateY(-3px) rotate(11deg)}}
 @keyframes knust-wing-right{0%,100%{transform:translateY(0) rotate(0deg)}27%{transform:translateY(-2px) rotate(-9deg)}43%{transform:translateY(-4px) rotate(-14deg)}59%{transform:translateY(-1px) rotate(-7deg)}75%{transform:translateY(-4px) rotate(-13deg)}89%{transform:translateY(-2px) rotate(-8deg)}}
 @media(max-width:760px){
