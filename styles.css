@@ -409,3 +409,10 @@ html[data-theme="dark"] .panel,html[data-theme="dark"] .filters,html[data-theme=
 
 /* Reuse the real campus photo for the matching sign-up location cue. */
 .signup-benefits .signup-campus-photo{width:34px;height:34px;flex:0 0 34px;object-fit:cover;object-position:center 30%;border:1px solid #ffffff42;border-radius:10px;box-shadow:0 5px 13px #0007}
+
+/* Separate the real calendar photograph and KNUST crest in the hero. */
+.crest-home-hero{min-height:600px!important}
+.crest-home-hero .crest-hero{display:block!important;min-height:540px!important}
+.crest-home-hero .calendar-photo-object{top:0!important;left:50%;width:min(78%,350px)!important;height:215px!important;z-index:1!important}
+.crest-home-hero .crest-platform{top:245px!important;bottom:auto!important;left:50%;width:min(65%,280px)!important;z-index:3!important}
+@media(max-width:760px){.crest-home-hero{min-height:0!important}.crest-home-hero .crest-hero{min-height:430px!important;padding:0!important}.crest-home-hero .calendar-photo-object{top:0!important;width:min(90%,340px)!important;height:180px!important}.crest-home-hero .crest-platform{top:205px!important;bottom:auto!important;width:min(58vw,220px)!important}}
