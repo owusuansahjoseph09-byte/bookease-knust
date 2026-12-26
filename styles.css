@@ -429,3 +429,19 @@ html[data-theme="dark"] .panel,html[data-theme="dark"] .filters,html[data-theme=
 .hero-headline .headline-canvas{display:none!important}
 .hero-headline .headline-fallback{opacity:1!important}
 .hero-headline .headline-copy{font-family:Manrope,sans-serif!important;font-weight:800!important;letter-spacing:-.04em!important;color:#f5f6f8!important;text-shadow:0 1px 3px #000!important;transform:none!important;opacity:1!important}
+
+/* Auto-rotating real-photo steps: each step’s words and photo travel together. */
+.how-carousel{position:relative;margin-top:8px}
+.how-carousel-stage{position:relative;list-style:none!important;margin:0!important;padding:0!important}
+.how-carousel-stage>.how-slide{position:absolute;inset:0;padding:0!important;margin:0!important;display:block;opacity:0;visibility:hidden;transform:translateX(34px) scale(.985);pointer-events:none;transition:opacity .48s ease,transform .48s cubic-bezier(.2,.72,.22,1),visibility 0s linear .48s}
+.how-carousel-stage>.how-slide::before{display:none!important;content:none!important}
+.how-carousel-stage>.how-slide.is-active{position:relative;inset:auto;opacity:1;visibility:visible;transform:translateX(0) scale(1);pointer-events:auto;transition-delay:0s}
+.how-slide-head{display:flex;align-items:flex-start;gap:14px;min-height:52px}
+.how-slide .how-num{position:static;flex:0 0 44px;width:44px;height:44px;border-radius:14px}
+.how-slide-copy{padding-top:1px}.how-slide-copy h3{margin:0 0 6px!important}.how-slide-copy p{margin:0!important}
+.how-carousel-controls{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:17px}
+.how-carousel-controls button{display:grid;place-items:center;border:1px solid #565661;border-radius:50%;background:#25252f;color:#f3f4f7;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.how-carousel-controls button:hover,.how-carousel-controls button:focus-visible{background:#277c75;border-color:#61c4b6;transform:translateY(-1px);outline:2px solid #61c4b6;outline-offset:2px}
+.how-control{width:38px;height:38px;font:700 19px 'DM Sans',sans-serif}.how-carousel-dots{display:flex;align-items:center;gap:7px}.how-carousel-controls .how-dot{width:10px;height:10px;padding:0;background:#70717a;border:0}.how-carousel-controls .how-dot.is-active{width:27px;border-radius:9px;background:#4cb6a8}.how-carousel-count{min-width:38px;text-align:center;color:#d2d5dc;font-size:12px;font-weight:700}.how-carousel-controls .how-pause{font-size:14px}
+@media(max-width:600px){.how-carousel-controls{gap:7px}.how-control{width:34px;height:34px}.how-carousel-count{font-size:11px}.how-slide-head{gap:11px}}
+@media(prefers-reduced-motion:reduce){.how-carousel-stage>.how-slide,.how-photo img{transition:none!important}}
