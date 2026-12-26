@@ -313,3 +313,12 @@ html[data-theme="dark"] .panel,html[data-theme="dark"] .filters,html[data-theme=
 .signup-campus-art.signup-crest-stage{background:#191920aa;border-color:#ffffff2e}
 .signup-crest-platform{background:radial-gradient(circle at 42% 30%,#fff 0%,#fff 54%,#e6e9e8 100%)}
 html[data-theme="dark"] .signup-intro{background:transparent!important;color:#f2f3f6!important}
+
+
+/* Put the chosen grid inside each page and keep all foreground type legible. */
+.page{position:relative;isolation:isolate;background-color:#101016!important;background-image:linear-gradient(rgba(10,10,16,.56),rgba(10,10,16,.56)),url("site-grid-background.png")!important;background-position:center top,center top;background-repeat:no-repeat,no-repeat;background-size:100% 100vh,100% 100vh;background-attachment:fixed;border:1px solid #41414b;border-radius:18px;padding-left:clamp(14px,2vw,24px);padding-right:clamp(14px,2vw,24px);color:#f5f6f8}
+.page h1,.page h2,.page h3{color:#f5f6f8}
+.page .muted,.page .section-heading p,.page .detail-copy>p,.page .info-hero>p:not(.eyebrow){color:#e1e4e9!important}
+.topbar .brand{padding:6px 11px;border:1px solid #3c3c47;border-radius:14px;background:#14141c;color:#f5f6f8!important;gap:10px}
+.topbar .brand-accent{color:#55b7a9!important}
+.login-page,.admin-page{background:transparent}
