@@ -174,8 +174,8 @@ html[data-theme="dark"] .hero-headline .headline-copy{color:#eaf4f1;text-shadow:
 .eagle-wing-layer{transform-box:view-box;will-change:transform}
 .eagle-wing-left{transform-origin:62px 147px;animation:none!important}
 .eagle-wing-right{transform-origin:68px 147px;animation:none!important}
-@keyframes knust-wing-left{0%,100%{transform:translateY(0) rotate(0deg)}22%{transform:translateY(-3px) rotate(12deg)}38%{transform:translateY(-1px) rotate(6deg)}52%{transform:translateY(-4px) rotate(15deg)}68%{transform:translateY(-1px) rotate(7deg)}84%{transform:translateY(-3px) rotate(11deg)}}
-@keyframes knust-wing-right{0%,100%{transform:translateY(0) rotate(0deg)}27%{transform:translateY(-2px) rotate(-9deg)}43%{transform:translateY(-4px) rotate(-14deg)}59%{transform:translateY(-1px) rotate(-7deg)}75%{transform:translateY(-4px) rotate(-13deg)}89%{transform:translateY(-2px) rotate(-8deg)}}
+
+
 @media(max-width:760px){
   .crest-home-hero{min-height:0}
   .crest-home-hero .crest-hero{min-height:570px;padding:0 0 4px}
