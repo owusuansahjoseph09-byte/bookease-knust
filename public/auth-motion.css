@@ -1,0 +1,37 @@
+body.auth-mode{background-color:var(--bg);background-image:radial-gradient(ellipse at 14% 12%,#dceeea75 0,transparent 33%),radial-gradient(ellipse at 90% 78%,#e3eee987 0,transparent 30%)}
+.auth-mode #app .signup-intro,.auth-mode #app .login-story{animation:auth-panel-in .8s cubic-bezier(.2,.8,.2,1) both}
+.auth-mode #app .signup-card,.auth-mode #app .login-card{animation:auth-card-in .8s .12s cubic-bezier(.2,.8,.2,1) both;transform-origin:center center}
+.auth-mode #app .signup-card>.brand .brand-icon,.auth-mode #app .login-story>.brand .brand-icon{animation:auth-mark-arrive .8s .38s cubic-bezier(.2,.8,.2,1) both}
+.auth-mode #app .signup-intro{position:relative;isolation:isolate}
+@supports selector(.signup-intro:has(.signup-campus-art)) {
+  .auth-mode #app .signup-intro:not(:has(.signup-campus-art)):after{content:"";position:absolute;z-index:-1;right:4px;top:40px;width:150px;height:150px;border-radius:50%;background:#fff url("knust-hero-transparent.png") center/contain no-repeat;box-shadow:0 23px 40px #193c3515;animation:auth-emblem-float 5.6s ease-in-out infinite}
+}
+.auth-mode #app .signup-campus-art,.auth-mode #app .login-art{animation:auth-art-in .85s .15s cubic-bezier(.2,.8,.2,1) both;transform-origin:center}
+.auth-mode #app .campus-sun,.auth-mode #app .login-art-sun{animation:auth-sun-breathe 4.4s ease-in-out infinite}
+.auth-mode #app .campus-tree,.auth-mode #app .login-art-building{animation:auth-tree-sway 5.5s ease-in-out infinite;transform-origin:bottom center}
+.auth-mode #app .campus-art-label,.auth-mode #app .login-place-row{animation:auth-chip-in .7s .42s ease-out both}
+.auth-mode #app .signup-benefits>div{animation:auth-benefit-in .55s ease-out both}
+.auth-mode #app .signup-benefits>div:nth-child(2){animation-delay:.12s}
+.auth-mode #app .signup-benefits>div:nth-child(3){animation-delay:.24s}
+.auth-mode #app .signup-tabs{animation:auth-chip-in .55s .2s ease-out both}
+.auth-mode #app .signup-tab{transition:background .24s,color .24s,box-shadow .24s,transform .24s}
+.auth-mode #app .signup-tab.active{transform:translateY(-1px)}
+.auth-mode #app .signup-card .field input,.auth-mode #app .signup-card .field select,.auth-mode #app .login-card .field input{transition:border-color .2s,box-shadow .2s,transform .2s}
+.auth-mode #app .signup-card .field input:focus,.auth-mode #app .signup-card .field select:focus,.auth-mode #app .login-card .field input:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 4px #277c7519;transform:translateY(-1px)}
+.auth-mode #app .signup-card .btn-primary,.auth-mode #app .login-card .btn-primary{transition:transform .2s,box-shadow .2s,background .2s}
+.auth-mode #app .signup-card .btn-primary:hover,.auth-mode #app .login-card .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 22px #277c7527}
+.auth-mode #app .signup-card .password-toggle,.auth-mode #app .login-card .password-toggle{transition:color .18s,background .18s}
+.auth-mode #app .signup-card .password-toggle:hover,.auth-mode #app .login-card .password-toggle:hover{color:var(--teal);background:var(--mint)}
+@keyframes auth-panel-in{from{opacity:0;transform:translate3d(-20px,10px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes auth-card-in{from{opacity:0;transform:perspective(900px) translate3d(20px,12px,0) rotateY(-3deg) scale(.985)}to{opacity:1;transform:perspective(900px) translate3d(0,0,0) rotateY(0) scale(1)}}
+@keyframes auth-mark-arrive{0%{opacity:0;transform:rotateY(-55deg) scale(.65)}70%{opacity:1;transform:rotateY(9deg) scale(1.04)}100%{opacity:1;transform:rotateY(0) scale(1)}}
+@keyframes auth-art-in{from{opacity:0;transform:translateY(13px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes auth-emblem-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+@keyframes auth-sun-breathe{0%,100%{transform:scale(1);box-shadow:0 0 0 12px #efcf873d}50%{transform:scale(1.08);box-shadow:0 0 0 19px #efcf8724}}
+@keyframes auth-tree-sway{0%,100%{rotate:0deg}50%{rotate:1.5deg}}
+@keyframes auth-chip-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes auth-benefit-in{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:translateX(0)}}
+html[data-theme="dark"] body.auth-mode{background-image:radial-gradient(ellipse at 14% 12%,#24473f85 0,transparent 33%),radial-gradient(ellipse at 90% 78%,#263e3787 0,transparent 30%)}
+html[data-theme="dark"] .auth-mode #app .signup-intro:not(:has(.signup-campus-art)):after{background-color:#192522}
+@media(max-width:760px){.auth-mode #app .signup-intro:after{display:none}.auth-mode #app .signup-benefits>div{animation-delay:0s}}
+@media(prefers-reduced-motion:reduce){.auth-mode #app .signup-intro,.auth-mode #app .login-story,.auth-mode #app .signup-card,.auth-mode #app .login-card,.auth-mode #app .signup-card>.brand .brand-icon,.auth-mode #app .login-story>.brand .brand-icon,.auth-mode #app .signup-campus-art,.auth-mode #app .login-art,.auth-mode #app .campus-sun,.auth-mode #app .login-art-sun,.auth-mode #app .campus-tree,.auth-mode #app .login-art-building,.auth-mode #app .campus-art-label,.auth-mode #app .login-place-row,.auth-mode #app .signup-benefits>div,.auth-mode #app .signup-tabs,.auth-mode #app .signup-intro:after{animation:none!important;transition:none!important;opacity:1;transform:none}}
