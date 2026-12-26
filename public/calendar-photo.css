@@ -1,0 +1,9 @@
+.month-photo-stage .month-photo-art {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 48%;
+  height: 100%;
+  mask-image: linear-gradient(to right, transparent 0%, #000 20%);
+  pointer-events: none;
+}
