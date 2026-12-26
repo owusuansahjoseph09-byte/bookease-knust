@@ -183,3 +183,28 @@ html[data-theme="dark"] .hero-headline .headline-copy{color:#eaf4f1;text-shadow:
   .signup-campus-art.signup-crest-stage{height:300px}
   .signup-crest-platform{width:min(84vw,290px)}
 }
+
+
+/* User-provided full-site grid background. */
+html,body{min-height:100%;background:#000}
+body{position:relative;background-color:#000;background-image:url("site-grid-background.png");background-position:center top;background-repeat:no-repeat;background-size:100% 100vh;background-attachment:fixed;color:#f7f8f8}
+html[data-theme="dark"] body{background-color:#000!important;background-image:url("site-grid-background.png")!important;background-position:center top;background-repeat:no-repeat;background-size:100% 100vh;background-attachment:fixed;color:#f7f8f8}
+.app-shell,html[data-theme="dark"] .app-shell{background:transparent!important}
+.app-shell>header,.app-shell>main,.app-shell>footer{background:transparent!important}
+.topbar{background:rgba(0,0,0,.48);border-bottom-color:#ffffff4d}
+.topbar .brand,footer .brand{color:#f7f8f8}
+.desktop-nav a,.footer-links a{color:#e7eceb}
+html[data-theme="dark"] .desktop-nav a,html[data-theme="dark"] .footer-links a{color:#e7eceb}
+footer{border-top-color:#ffffff4d;color:#d6dddb}
+.footer-year{color:#d6dddb}
+.theme-toggle,.menu-button{color:#f7f8f8;border-color:#ffffff75;background:#0006}
+.hero-headline .headline-welcome{color:#55b7a9!important;text-shadow:0 3px 0 #10211e}
+.hero-headline .headline-copy{color:#f7f8f8!important;text-shadow:0 3px 0 #111}
+.hero-copy,.section-heading p,.page>.muted,.detail-copy>p,.info-hero>p:not(.eyebrow),.signup-intro>.muted,.login-story>p:not(.eyebrow){color:#dfe6e4}
+.section-heading h2,.page>.page-title,.detail-copy h1,.info-hero h1,.admin-top h1,.faq-section h2,.how h2,.how h3{color:#f7f8f8}
+.signup-benefits small{color:#c5cecc}
+.faq-section details{border-color:#ffffff45}
+.faq-section summary,.faq-section details p{color:#e1e7e6}
+.panel,.filters,.provider-card,.service-card,.category-card,.step-card,.info-card,.price-provider,.contact-form-card,.signup-card,.admin-side,.admin-card{color:#253337}
+.admin-side{background:#fff}
+html[data-theme="dark"] .signup-intro>.muted,html[data-theme="dark"] .login-story>p:not(.eyebrow){color:#718087}
