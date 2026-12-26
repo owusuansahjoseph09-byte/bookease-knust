@@ -101,3 +101,8 @@ html[data-theme="dark"] .desktop-nav a,html[data-theme="dark"] .footer-links a{c
 html[data-theme="dark"] .panel,html[data-theme="dark"] .filters,html[data-theme="dark"] .provider-card,html[data-theme="dark"] .service-card,html[data-theme="dark"] .category-card,html[data-theme="dark"] .step-card,html[data-theme="dark"] .info-card,html[data-theme="dark"] .price-provider,html[data-theme="dark"] .contact-form-card,html[data-theme="dark"] .searchbox,html[data-theme="dark"] .signup-card,html[data-theme="dark"] .signup-intro,html[data-theme="dark"] .results-top select,html[data-theme="dark"] .field input,html[data-theme="dark"] .field select,html[data-theme="dark"] .field textarea,html[data-theme="dark"] .contact-form-card .field input,html[data-theme="dark"] .contact-form-card .field select,html[data-theme="dark"] .contact-form-card .field textarea{background:#fff;color:#253337;border-color:#e1e9e7}
 html[data-theme="dark"] .panel .muted,html[data-theme="dark"] .info-card p,html[data-theme="dark"] .price-provider .muted,html[data-theme="dark"] .step-card p,html[data-theme="dark"] .provider-info p,html[data-theme="dark"] .provider-meta,html[data-theme="dark"] .signup-card .muted{color:#718087}
 html[data-theme="dark"] .btn{background:#fff;color:#206861;border-color:#277c75}html[data-theme="dark"] .btn-primary{background:#277c75;color:#fff}html[data-theme="dark"] .btn-primary:hover{background:#206861}
+
+html[data-theme="dark"] .app-shell{background:#172421}
+html[data-theme="dark"] .brand{color:#eaf4f1}
+html[data-theme="dark"] .hero-copy{color:#c3d2ce}
+html[data-theme="dark"] .hero-headline .headline-copy{color:#eaf4f1;text-shadow:0 1px 0 #c5d8d3,0 2px 0 #aec4be,0 4px 14px #0008}
