@@ -424,3 +424,8 @@ html[data-theme="dark"] .panel,html[data-theme="dark"] .filters,html[data-theme=
 .auth-mode #app .brand-icon{animation:none!important;transform:none!important}
 
 .signup-benefits .signup-benefit-photo{width:34px;height:34px;flex:0 0 34px;object-fit:cover;object-position:center 42%;border:1px solid #ffffff42;border-radius:10px;box-shadow:0 5px 13px #0007}
+
+/* Keep the greeting custom; set the rest of the hero line in the site heading font. */
+.hero-headline .headline-canvas{display:none!important}
+.hero-headline .headline-fallback{opacity:1!important}
+.hero-headline .headline-copy{font-family:Manrope,sans-serif!important;font-weight:800!important;letter-spacing:-.04em!important;color:#f5f6f8!important;text-shadow:0 1px 3px #000!important;transform:none!important;opacity:1!important}
