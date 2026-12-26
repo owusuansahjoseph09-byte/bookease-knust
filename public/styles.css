@@ -125,3 +125,11 @@ html[data-theme="dark"] .hero-headline .headline-copy{color:#eaf4f1;text-shadow:
 .month-photo-stage{height:155px;overflow:hidden;position:relative;margin:0 0 17px;border-radius:14px;background:#1b1d1d;box-shadow:0 14px 25px #18232021;transform:perspective(900px) rotateX(1deg)}
 .month-photo-stage img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 61%;transform:scale(1.04);filter:contrast(1.04)}
 @media(max-width:760px){.calendar-photo-object{width:min(83%,300px);height:225px;top:8px;object-position:65% 58%}.month-photo-stage{height:125px}}
+
+/* Only the photographic calendar face turns; booking controls stay in place. */
+.calendar-month-panel{transform-origin:center center;overflow:visible;perspective:1200px}
+.month-photo-stage{height:185px;display:flex;align-items:center;overflow:hidden;isolation:isolate;background:linear-gradient(110deg,#171b1c,#303536);border:1px solid #414747;border-radius:15px;margin-bottom:15px}
+.month-photo-stage img{position:absolute;right:0;top:0;width:48%;height:100%;object-fit:cover;object-position:center 48%;transform:none;filter:none;mask-image:linear-gradient(to right,transparent 0%,#000 20%);pointer-events:none}
+.month-photo-stage .calendar-head{position:relative;z-index:1;width:56%;margin:0;padding:0 14px;gap:6px;color:#f3f7f6;font:700 clamp(15px,2vw,22px) Manrope,sans-serif;text-align:center}
+.month-photo-stage .calendar-head button{flex:0 0 32px;height:32px;border:1px solid #ffffff55;border-radius:50%;background:#ffffff18;color:white;line-height:1;display:grid;place-items:center}
+@media(max-width:760px){.month-photo-stage{height:135px}.month-photo-stage .calendar-head{width:59%;padding:0 7px;font-size:14px}.month-photo-stage .calendar-head button{flex-basis:27px;height:27px;font-size:18px}}
