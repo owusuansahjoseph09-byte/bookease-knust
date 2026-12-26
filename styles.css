@@ -107,12 +107,13 @@ html[data-theme="dark"] .brand{color:#eaf4f1}
 html[data-theme="dark"] .hero-copy{color:#c3d2ce}
 html[data-theme="dark"] .hero-headline .headline-copy{color:#eaf4f1;text-shadow:0 1px 0 #c5d8d3,0 2px 0 #aec4be,0 4px 14px #0008}
 
-.calendar-photo-object{position:absolute;z-index:1;top:8px;left:50%;width:min(66%,310px);height:250px;object-fit:cover;object-position:66% 58%;border:1px solid #ffffff50;border-radius:19px;box-shadow:0 24px 48px #101a1835;transform:translateX(-50%) rotateY(-8deg) rotateX(2deg);transform-style:preserve-3d;backface-visibility:hidden}
+.calendar-photo-object{position:absolute;z-index:1;top:8px;left:50%;width:min(66%,310px);height:250px;overflow:hidden;border:1px solid #ffffff50;border-radius:19px;box-shadow:0 24px 48px #101a1835;transform:translateX(-50%) rotateY(-8deg) rotateX(2deg);transform-style:preserve-3d;backface-visibility:hidden}
+.calendar-photo-object .month-photo-art{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .crest-home-hero .crest-platform{z-index:3}
 .calendar-month-panel{transform-style:preserve-3d;transform-origin:left center;backface-visibility:hidden;perspective:1200px;overflow:hidden}
 .month-photo-stage{height:155px;overflow:hidden;position:relative;margin:0 0 17px;border-radius:14px;background:#1b1d1d;box-shadow:0 14px 25px #18232021;transform:perspective(900px) rotateX(1deg)}
 .month-photo-stage img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 61%;transform:scale(1.04);filter:contrast(1.04)}
-@media(max-width:760px){.calendar-photo-object{width:min(83%,300px);height:225px;top:8px;object-position:65% 58%}.month-photo-stage{height:125px}}
+@media(max-width:760px){.calendar-photo-object{width:min(83%,300px);height:225px;top:8px}.month-photo-stage{height:125px}}
 
 /* Only the photographic calendar face turns; booking controls stay in place. */
 .calendar-month-panel{transform-origin:center center;overflow:visible;perspective:1200px}
@@ -121,3 +122,30 @@ html[data-theme="dark"] .hero-headline .headline-copy{color:#eaf4f1;text-shadow:
 .month-photo-stage .calendar-head{position:relative;z-index:1;width:56%;margin:0;padding:0 14px;gap:6px;color:#f3f7f6;font:700 clamp(15px,2vw,22px) Manrope,sans-serif;text-align:center}
 .month-photo-stage .calendar-head button{flex:0 0 32px;height:32px;border:1px solid #ffffff55;border-radius:50%;background:#ffffff18;color:white;line-height:1;display:grid;place-items:center}
 @media(max-width:760px){.month-photo-stage{height:135px}.month-photo-stage .calendar-head{width:59%;padding:0 7px;font-size:14px}.month-photo-stage .calendar-head button{flex-basis:27px;height:27px;font-size:18px}}
+
+/* Only the greeting moves; the extruded headline remains still. */
+.hero-headline .headline-fallback{transform:none;animation:none;transition:opacity .35s ease}
+.hero-headline .headline-copy{transform:none}
+.hero-headline .headline-welcome{transform-style:preserve-3d;transform-origin:50% 85%;animation:welcome-wobble 2.8s ease-in-out infinite;will-change:transform}
+@keyframes welcome-wobble{0%,100%{transform:translateZ(22px) rotateX(0) rotateY(0) rotateZ(0)}24%{transform:translateZ(24px) rotateX(2deg) rotateY(-7deg) rotateZ(-2deg)}50%{transform:translateZ(22px) rotateX(-1deg) rotateY(5deg) rotateZ(1.6deg)}76%{transform:translateZ(23px) rotateX(1.5deg) rotateY(-3deg) rotateZ(-.8deg)}}
+
+/* Real service photos sit behind each whole, keyboard accessible category card. */
+.category-grid .category-card{position:relative;isolation:isolate;min-height:238px;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:22px;padding:20px 22px;border:1px solid #ffffff70;border-radius:20px;background:#293b37;color:#fff;text-align:left;box-shadow:0 3px 0 #243732,0 16px 36px #172b2630,inset 0 1px 0 #ffffff45;transform-style:preserve-3d}
+.category-grid .category-card::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#101c1b18 0%,#101c1b30 36%,#101c1bd9 100%);pointer-events:none}
+.category-grid .category-card .category-photo{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;filter:saturate(.94) contrast(1.04);transition:transform .55s cubic-bezier(.2,.75,.25,1),filter .4s}
+.category-grid .category-card[data-category="Barbershops"] .category-photo{object-position:center 44%}
+.category-grid .category-card[data-category="Clinics"] .category-photo{object-position:center 42%}
+.category-grid .category-card[data-category="Other"]{grid-column:span 2;flex-direction:column;align-items:stretch;gap:22px}
+.category-grid .category-card .category-card-top,.category-grid .category-card .category-card-copy{position:relative;z-index:2}
+.category-grid .category-card .category-card-top{display:flex;align-items:flex-start;justify-content:flex-end;gap:12px}
+.category-grid .category-card .category-icon{display:none}
+.category-grid .category-card .category-arrow{width:40px;height:40px;display:grid;place-items:center;border:1px solid #ffffff6b;border-radius:50%;background:#ffffffd9;color:#173b37;font:700 22px 'DM Sans',sans-serif;opacity:.92;transform:translate3d(-5px,4px,0);transition:opacity .22s,transform .28s}
+.category-grid .category-card .category-card-copy{display:grid;gap:7px;max-width:32rem}
+.category-grid .category-card .category-card-title{color:#fff;font:800 clamp(21px,2.3vw,27px)/1.12 Manrope,sans-serif;text-shadow:0 2px 12px #0008}
+.category-grid .category-card .category-card-copy small{color:#f4f7f5;font-size:14px;line-height:1.4;text-shadow:0 1px 8px #0009}
+.category-grid .category-card:hover,.category-grid .category-card:focus-visible,.category-grid .category-card:active{transform:translateY(-6px) rotateX(1.5deg);border-color:#d9fff4;box-shadow:0 4px 0 #243732,0 24px 42px #13282255,inset 0 1px 0 #ffffff7a;outline:none}
+.category-grid .category-card:hover .category-photo,.category-grid .category-card:focus-visible .category-photo,.category-grid .category-card:active .category-photo{transform:scale(1.055);filter:saturate(1.06) contrast(1.06)}
+.category-grid .category-card:hover .category-arrow,.category-grid .category-card:focus-visible .category-arrow,.category-grid .category-card:active .category-arrow{opacity:1;transform:translate3d(0,0,10px)}
+.category-grid .category-card:focus-visible{outline:3px solid #277c75;outline-offset:4px}
+@media(max-width:760px){.category-grid .category-card{min-height:198px;padding:18px}.category-grid .category-card[data-category="Other"]{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.hero-headline .headline-welcome{animation:none;will-change:auto}}
