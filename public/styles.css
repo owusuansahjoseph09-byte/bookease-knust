@@ -322,3 +322,43 @@ html[data-theme="dark"] .signup-intro{background:transparent!important;color:#f2
 .topbar .brand{padding:6px 11px;border:1px solid #3c3c47;border-radius:14px;background:#14141c;color:#f5f6f8!important;gap:10px}
 .topbar .brand-accent{color:#55b7a9!important}
 .login-page,.admin-page{background:transparent}
+
+
+/* One light theme with the supplied grid carried through header and footer. */
+:root{color-scheme:light;--ink:#253337;--muted:#65757b;--line:#dbe4e2;--paper:#fff;--bg:#f6f9f8;--teal:#277c75;--teal-dark:#206861;--mint:#e5f1ef;--shadow:0 14px 38px #1b343018}
+body{position:relative;isolation:isolate;background:#f6f9f8!important;color:#253337!important}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:url("site-grid-background.png");background-position:center top;background-repeat:no-repeat;background-size:100% 100vh;filter:invert(1);opacity:.36}
+.app-shell,html[data-theme="dark"] .app-shell{position:relative;z-index:1;background:transparent!important}
+.app-shell>header,.app-shell>main,.app-shell>footer,#app{background:transparent!important}
+.topbar{background:transparent!important;border-bottom:1px solid #25333732!important;backdrop-filter:none}
+.topbar .brand,footer .brand{color:#253337!important;background:transparent!important;border-color:transparent!important}
+.topbar .brand-accent{color:#277c75!important}
+.desktop-nav a,.footer-links a{color:#253337!important}
+.desktop-nav a{background:#ffffffc9;border-color:#cbd7d4;box-shadow:0 2px 8px #25333710}
+.desktop-nav a:hover,.desktop-nav a.active{background:#e7f1ef;color:#206861!important}
+.site-search{background:#ffffffdf!important;border-color:#cbd7d4!important}
+.site-search input{color:#253337!important}.site-search input::placeholder{color:#68777c!important}
+.site-search button{background:#e5f1ef!important;color:#206861!important}
+.menu-button{background:#ffffffd9!important;border-color:#cbd7d4!important;color:#253337!important}
+.page{position:relative;isolation:isolate;background-color:#ffffffa6!important;background-image:linear-gradient(#ffffffa6,#ffffffa6),url("site-grid-background.png")!important;background-position:center top,center top;background-repeat:no-repeat,no-repeat;background-size:100% 100vh,100% 100vh;background-attachment:fixed;border:1px solid #d8e2e0;border-radius:18px;padding-left:clamp(14px,2vw,24px);padding-right:clamp(14px,2vw,24px);color:#253337!important;box-shadow:0 15px 38px #20393712}
+.page h1,.page h2,.page h3{color:#253337!important;text-shadow:none!important}
+.page .muted,.page .section-heading p,.page .detail-copy>p,.page .info-hero>p:not(.eyebrow){color:#65757b!important}
+.hero-headline .headline-welcome{color:#277c75!important;text-shadow:none!important}
+.hero-headline .headline-copy{color:#253337!important;text-shadow:none!important}
+.panel,.filters,.provider-card,.service-card,.step-card,.info-card,.price-provider,.contact-form-card,.signup-card,.admin-side,.admin-card,.searchbox,.cookie-banner,.confirm-dialog{background:#ffffffed!important;color:#253337!important;border-color:#dbe4e2!important;box-shadow:0 14px 36px #18372c12!important;backdrop-filter:blur(8px)}
+.provider-title h3,.admin-card h2,.admin-card h3,.admin-card strong,.admin-side .brand{color:#253337!important}
+.provider-info p,.provider-meta,.panel .muted,.step-card p,.info-card p,.price-provider .muted,.signup-card .muted{color:#65757b!important}
+.field input,.field select,.field textarea,.results-top select,.contact-form-card .field input,.contact-form-card .field select,.contact-form-card .field textarea{background:#fff!important;color:#253337!important;border-color:#cfdad7!important}
+.field input::placeholder,.field textarea::placeholder{color:#748187!important;opacity:1}
+.field select option,.results-top select option{background:#fff;color:#253337}
+.signup-tabs{background:#eef3f2!important}.signup-tab{color:#65757b!important}.signup-tab.active{background:#fff!important;color:#206861!important}
+.btn{background:#fff!important;color:#206861!important;border-color:#277c75!important}.btn-primary{background:#277c75!important;color:#fff!important;border-color:#277c75!important}
+.badge{background:#e5f1ef!important;color:#206861!important}
+.calendar-head button,.day,.time-slot{color:#253337}.day,.time-slot{background:#fff;border-color:#dbe4e2}.day.selected,.time-slot.selected{background:#277c75;color:#fff;border-color:#277c75}
+.admin-side .admin-nav{color:#344247!important}.admin-side .admin-nav:hover,.admin-side .admin-nav.active{background:#e5f1ef!important;color:#206861!important}
+.signup-campus-art.signup-crest-stage{background:#ffffffbe;border-color:#dbe4e2}
+.signup-crest-platform{background:#fff}
+footer{background:transparent!important;border-top-color:#25333732!important;color:#65757b!important}
+html[data-theme="dark"] body{background:#f6f9f8!important;color:#253337!important}
+html[data-theme="dark"] .topbar,html[data-theme="dark"] footer{background:transparent!important;border-color:#25333732!important}
+html[data-theme="dark"] .desktop-nav a,html[data-theme="dark"] .footer-links a{color:#253337!important}
