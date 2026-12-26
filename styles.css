@@ -406,3 +406,6 @@ html[data-theme="dark"] .panel,html[data-theme="dark"] .filters,html[data-theme=
 .login-card .login-card-step{color:#9bd8cf!important}.login-card h2{color:#f5f6f8!important}.login-card .login-divider{color:#c5c9d1!important}.login-card .login-create-account{color:#f5f6f8!important;border-color:#5a5a66!important;background:#25252f!important}
 .login-place-photo{display:block;width:48px;height:48px;flex:0 0 48px;object-fit:cover;object-position:center 30%;border:1px solid #ffffff40;border-radius:13px;box-shadow:0 6px 16px #0007}
 .login-place-row strong{color:#f5f6f8!important}.login-place-row small{color:#c5c9d1!important}
+
+/* Reuse the real campus photo for the matching sign-up location cue. */
+.signup-benefits .signup-campus-photo{width:34px;height:34px;flex:0 0 34px;object-fit:cover;object-position:center 30%;border:1px solid #ffffff42;border-radius:10px;box-shadow:0 5px 13px #0007}
