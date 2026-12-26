@@ -275,3 +275,41 @@ html[data-theme="dark"] .provider-info p,html[data-theme="dark"] .provider-meta{
   .editorial-card.is-featured .editorial-card-copy strong{font-size:29px}
 }
 @media(max-width:520px){.editorial-provider-grid{grid-template-columns:1fr}.editorial-card,.editorial-card.is-featured{min-height:220px;grid-column:auto}.editorial-card.is-featured{min-height:280px}}
+
+
+/* Let the supplied perspective grid show through the site itself. */
+:root{--ink:#f2f3f6;--muted:#c0c4cc;--line:#41414b;--paper:#1b1b24;--bg:#14141b;--shadow:0 18px 45px #0007}
+body{color:#f2f3f6;background-color:#000;background-image:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.42)),url("site-grid-background.png");background-position:center top,center top;background-repeat:no-repeat,no-repeat;background-size:100% 100vh,100% 100vh;background-attachment:fixed}
+html[data-theme="dark"] body{color:#f2f3f6;background-color:#000!important;background-image:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.42)),url("site-grid-background.png")!important;background-position:center top,center top;background-repeat:no-repeat,no-repeat;background-size:100% 100vh,100% 100vh;background-attachment:fixed}
+.app-shell,html[data-theme="dark"] .app-shell{background:transparent!important}
+.app-shell>header,.app-shell>main,.app-shell>footer,#app,.page{background:transparent!important}
+.topbar{background:#111119d9!important;border-bottom-color:#ffffff38!important}
+.topbar .brand,footer .brand{color:#f5f6f8!important}
+.desktop-nav a,.footer-links a,footer,.footer-year{color:#eceef2!important}
+.desktop-nav a{background:#24242d;border-color:#383842}
+.site-search{background:#22222c!important;border-color:#3b3b45!important}
+.site-search input{color:#f5f6f8!important}
+.site-search button{background:#2d3f3c!important;color:#a5e5d9!important}
+.theme-toggle,.menu-button{background:#24242d!important;border-color:#45454f!important;color:#f5f6f8!important}
+.hero-copy,.section-heading p,.page>.muted,.detail-copy>p,.info-hero>p:not(.eyebrow),.signup-intro>.muted,.login-story>p:not(.eyebrow){color:#e0e3e8!important}
+.section-heading h2,.page>.page-title,.detail-copy h1,.info-hero h1,.admin-top h1,.faq-section h2,.how h2,.how h3{color:#f5f6f8!important}
+.panel,.filters,.provider-card,.service-card,.step-card,.info-card,.price-provider,.contact-form-card,.signup-card,.admin-side,.admin-card,.searchbox,.cookie-banner,.confirm-dialog{background:rgba(24,24,32,.88)!important;color:#f1f3f6!important;border-color:#3b3b46!important;box-shadow:0 16px 42px #0005;backdrop-filter:blur(8px)}
+html[data-theme="dark"] .panel,html[data-theme="dark"] .filters,html[data-theme="dark"] .provider-card,html[data-theme="dark"] .service-card,html[data-theme="dark"] .step-card,html[data-theme="dark"] .info-card,html[data-theme="dark"] .price-provider,html[data-theme="dark"] .contact-form-card,html[data-theme="dark"] .signup-card,html[data-theme="dark"] .admin-side,html[data-theme="dark"] .admin-card,html[data-theme="dark"] .searchbox{background:rgba(24,24,32,.9)!important;color:#f1f3f6!important;border-color:#3b3b46!important}
+.panel .muted,.step-card p,.provider-info p,.provider-meta,.info-card p,.price-provider .muted,.signup-card .muted,.admin-stat small,.admin-side-label,.admin-side-bottom small{color:#c0c4cc!important}
+.provider-title h3,.admin-card h2,.admin-card h3,.admin-card strong,.admin-side .brand{color:#f4f5f7}
+.badge{background:#293c39!important;color:#a7e4d9!important}
+.field input,.field select,.field textarea,.results-top select,.contact-form-card .field input,.contact-form-card .field select,.contact-form-card .field textarea{background:#272730!important;color:#f5f6f8!important;border-color:#484852!important}
+.field input::placeholder,.field textarea::placeholder,.site-search input::placeholder{color:#aeb2bb!important}
+.field select option,.results-top select option{background:#22222b;color:#f5f6f8}
+.signup-tabs{background:#24242d!important}.signup-tab{color:#c4c7cf!important}.signup-tab.active{background:#3a3a46!important;color:#fff!important;box-shadow:none!important}
+.btn{background:#25252e!important;color:#f5f6f8!important;border-color:#4a4a55!important}
+.btn-primary{background:#277c75!important;color:#fff!important;border-color:#277c75!important}
+.btn-primary:hover{background:#319389!important}
+.calendar-head button,.day,.time-slot{color:#f2f3f6}
+.day,.time-slot{background:#25252f;border-color:#41414b}
+.day.disabled,.time-slot.disabled{background:#1b1b22;color:#858994}
+.faq-section details{border-color:#ffffff3d}.faq-section summary,.faq-section details p{color:#e3e5e9}
+.admin-side .admin-nav{color:#e5e7eb}.admin-side .admin-nav:hover,.admin-side .admin-nav.active{background:#30303a;color:#9fe4d8}
+.signup-campus-art.signup-crest-stage{background:#191920aa;border-color:#ffffff2e}
+.signup-crest-platform{background:radial-gradient(circle at 42% 30%,#fff 0%,#fff 54%,#e6e9e8 100%)}
+html[data-theme="dark"] .signup-intro{background:transparent!important;color:#f2f3f6!important}
