@@ -558,3 +558,60 @@ html[data-theme="dark"] .btn-primary{background:#277c75!important;color:#fff!imp
 
 .admin-side .admin-nav:not(.active){color:#3d4a4d!important}
 .admin-side .admin-nav:not(.active):hover{background:#e5f1ef!important;color:#206861!important}
+
+/* Plain, compact section layouts and role-specific admin access. */
+#app .discover-hero,#app .info-hero,#app .how-carousel-stage,#app .how-carousel-stage>.how-slide,#app .find-panel,#app .admin-access-card{background-image:none!important}
+#app .discover-hero{gap:clamp(18px,3vw,34px);margin:0 0 20px;align-items:center}
+#app .discover-hero-copy{text-align:left;max-width:610px}
+#app .discover-hero-copy .page-title{margin:0;max-width:18ch;text-align:left}
+#app .discover-hero-copy>.muted{max-width:50ch;margin-top:10px!important}
+#app .searchbox{margin-bottom:18px!important}
+#app .filters h3{margin:0 0 16px;text-align:left}
+#app .services-page,#app .pricing-page,#app .about-page,#app .contact-page,#app .find-page{text-align:left}
+#app .page-intro{max-width:none;margin:0 0 18px;text-align:left}
+#app .page-intro .page-title{margin:0 0 8px;text-align:left}
+#app .page-intro p{margin:0;max-width:58ch;color:#58696f}
+#app .services-categories{margin-top:8px}
+#app .services-providers{margin-top:30px}
+#app .info-hero-with-photo{grid-template-columns:minmax(0,1fr) minmax(240px,.82fr);gap:clamp(20px,4vw,54px);align-items:center;margin:0 0 25px}
+#app .info-hero-copy{text-align:left;align-self:center}
+#app .info-hero-copy .page-title{margin:0 0 10px;text-align:left}
+#app .info-hero-copy>p:not(.eyebrow){max-width:54ch;margin:0 0 14px;text-align:left}
+#app .info-hero-image{box-shadow:none!important;border-radius:14px}
+#app .about-page .info-grid{margin-top:22px;gap:14px}
+#app .about-page .info-card{box-shadow:none!important}
+#app .pricing-intro{margin-bottom:16px}
+#app .price-list{margin-top:0}
+#app .contact-layout{margin-top:20px;gap:18px;align-items:start}
+#app .contact-options{gap:12px}
+#app .contact-options .info-card{box-shadow:none!important}
+#app .faq-section{margin-top:28px;text-align:left}
+#app .faq-section h2{margin:0 0 14px;text-align:left}
+#app .find-page{max-width:760px;margin:clamp(24px,6vw,72px) auto}
+#app .find-panel{padding:clamp(22px,4vw,36px);box-shadow:none!important}
+#app .find-panel .page-title{margin:0 0 8px;text-align:left}
+#app .find-panel>.muted{margin:0 0 18px}
+#app .find-actions{display:flex;flex-wrap:wrap;gap:10px}
+#app .category-grid .category-card{transform:none!important;transform-style:flat!important;transition:border-color .18s ease,box-shadow .18s ease!important}
+#app .category-grid .category-card::before{background:rgba(8,18,17,.48)!important}
+#app .category-grid .category-card:hover,#app .category-grid .category-card:focus-visible,#app .category-grid .category-card:active{transform:none!important;box-shadow:0 0 0 2px #277c75!important}
+#app .category-grid .category-photo,#app .category-grid .category-card:hover .category-photo,#app .category-grid .category-card:focus-visible .category-photo{transform:none!important;transition:none!important}
+#app .category-grid .category-arrow,#app .category-grid .category-card:hover .category-arrow,#app .category-grid .category-card:focus-visible .category-arrow{transform:none!important;transition:none!important}
+#app .category-grid .category-card-title,#app .category-grid .category-card-copy small{text-shadow:none!important}
+#app .provider-card:hover,#app .info-card:hover,#app .service-card:hover{transform:none!important;box-shadow:none!important}
+#app .how-carousel-stage{box-shadow:none!important}
+#app .how-carousel-stage>.how-slide .how-photo{box-shadow:none!important}
+#app .how-carousel-stage>.how-slide .how-photo img,#app .how-carousel-stage>.how-slide.is-active .how-photo img{transform:none!important;transition:none!important}
+#app .discover-hero,#app .info-hero,#app .category-grid .category-card,#app .how-carousel-stage,#app .price-provider,#app .contact-options .info-card{filter:none!important;backdrop-filter:none!important}
+#app .admin-access-page{max-width:720px;margin:clamp(34px,8vw,110px) auto}
+#app .admin-access-card{padding:clamp(24px,5vw,42px);border:1px solid #dbe4e2;border-radius:18px;background:#fff;color:#253337}
+#app .admin-access-card h1{margin:0 0 8px;color:#253337!important;text-align:left;text-shadow:none!important}
+#app .admin-access-card p{margin:0 0 22px;color:#58696f}
+#app .admin-access-actions{display:flex;flex-wrap:wrap;gap:10px}
+#app .signup-account-field[hidden]{display:none!important}
+#app #signup-form[data-role="admin"] .signup-account-field{margin-bottom:12px}
+@media(max-width:760px){#app .info-hero-with-photo{grid-template-columns:1fr;gap:16px}#app .info-hero-image{height:clamp(170px,45vw,250px)}#app .discover-hero{grid-template-columns:1fr}#app .services-providers{margin-top:20px}#app .contact-layout{grid-template-columns:1fr}#app .find-page{margin:22px auto}}
+
+#app .how-carousel-stage>.how-slide,#app .how-carousel-stage>.how-slide.is-active{transition:opacity .55s ease,visibility 0s linear .55s!important}
+#app .how-carousel-stage>.how-slide.is-active{transition-delay:0s!important}
+@media(max-width:560px){#app .admin-access-actions{display:grid;grid-template-columns:1fr}#app .admin-access-actions .btn{width:100%}}
