@@ -3,12 +3,15 @@ function renderAdminWorkspace({ bookings, providers, categories }) {
   const escapeText = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const activeBookings = bookings.filter(booking => booking.status !== 'Cancelled');
   const serviceCount = providers.reduce((total, provider) => total + (Array.isArray(provider.services) ? provider.services.length : 0), 0);
-  const stats = [
-    ['Listed providers', providers.length, 'providers', 'emerald'],
-    ['Active bookings', activeBookings.length, 'bookings', 'blue'],
-    ['Services listed', serviceCount, 'services', 'violet'],
-    ['Categories', categories.length, 'categories', 'amber']
-  ];
+  const categoryCounts = [...providers.reduce((counts, provider) => {
+    const category = provider.category || 'Other';
+    counts.set(category, (counts.get(category) || 0) + 1);
+    return counts;
+  }, new Map())].sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  const chartColors = ['#206861','#3b887d','#65a79b','#8dbeb1','#b1d4c8','#d0e5dc'];
+  const chartSegments = categoryCounts.map(([category,count],index) => `<span style="flex:${count};background:${chartColors[index%chartColors.length]}" title="${escapeText(category)}: ${count}"></span>`).join('');
+  const categoryRows = categoryCounts.map(([category,count],index) => `<li><span class="workspace-chart-dot" style="background:${chartColors[index%chartColors.length]}"></span><span>${escapeText(category)}</span><strong>${count}</strong></li>`).join('');
+  const cancelledCount = bookings.length - activeBookings.length;
   const nav = [
     ['#admin', 'Overview'], ['#admin-providers', 'Providers & services'],
     ['#admin-bookings', 'Bookings'], ['#admin-messages', 'Contact messages'], ['#admin-data', 'Database']
@@ -31,7 +34,19 @@ function renderAdminWorkspace({ bookings, providers, categories }) {
       <div class="admin-side-bottom"><span class="admin-avatar">K</span><span>KNUST administrator<small>BookEase workspace</small></span></div>
     </aside>
     <section class="admin-main"><div class="admin-top"><div><h1>Workspace overview</h1><p class="workspace-date">${new Date().toLocaleDateString('en-GH',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p></div><a class="workspace-student-link" href="#home"><span class="workspace-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10H6V10"/><path d="M9 20v-7h6v7"/></svg></span><span>Student site</span><svg class="workspace-link-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a></div>
-      <div class="admin-stats">${stats.map(([label,value,icon,tone]) => adminStat(label,value,'Current records',icon,tone)).join('')}</div>
+      <div class="workspace-insights">
+        <section class="workspace-mix" aria-labelledby="workspace-mix-title">
+          <div class="workspace-insight-heading"><div><h2 id="workspace-mix-title">Provider mix</h2><p>Listings by service category</p></div><span class="workspace-insight-total"><strong>${providers.length}</strong> providers</span></div>
+          ${chartSegments ? `<div class="workspace-chart" aria-hidden="true">${chartSegments}</div><ul class="workspace-chart-key">${categoryRows}</ul>` : '<p class="workspace-empty">No providers to show yet.</p>'}
+          <div class="workspace-mix-footer"><strong>${serviceCount}</strong> services across <strong>${categoryCounts.length}</strong> categories</div>
+        </section>
+        <section class="workspace-booking-summary" aria-labelledby="workspace-bookings-title">
+          <h2 id="workspace-bookings-title">Booking activity</h2><p>Current booking records</p>
+          <div class="workspace-booking-number"><strong>${activeBookings.length}</strong><span>active</span></div>
+          <div class="workspace-booking-detail"><span>Cancelled</span><strong>${cancelledCount}</strong></div>
+          <a href="#admin-bookings" class="workspace-summary-link">Open bookings <span aria-hidden="true">→</span></a>
+        </section>
+      </div>
       <div class="admin-columns"><section class="admin-card"><div class="admin-card-head"><div><h2>Recent bookings</h2><p>Appointments across providers</p></div><a class="text-link" href="#admin-bookings">View all →</a></div>
       ${bookingRows ? `<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Student</th><th>Service</th><th>Date & time</th><th>Status</th></tr></thead><tbody>${bookingRows}</tbody></table></div>` : '<p class="workspace-empty">No bookings to show yet.</p>'}</section>
       <section class="admin-card"><div class="admin-card-head"><div><h2>Provider directory</h2><p>Listings available to students</p></div><a class="text-link" href="#admin-providers">Manage →</a></div>

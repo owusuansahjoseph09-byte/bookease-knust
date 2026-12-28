@@ -99,3 +99,38 @@ body.admin-mode #app .workspace-student-link .workspace-link-arrow{width:15px;he
 body.admin-mode #app .workspace-student-link:hover{background:#f1f8f5;border-color:#76a99d;box-shadow:0 4px 12px #18372c18}
 body.admin-mode #app .workspace-student-link:focus-visible{outline:3px solid #277c75;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){body.admin-mode #app .workspace-student-link{transition:none}}
+
+.workspace-overview .workspace-insights{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(200px,.8fr);gap:16px;margin:0 0 22px}
+.workspace-overview .workspace-mix,.workspace-overview .workspace-booking-summary{
+  min-width:0;background:#fff;border:1px solid #d6e3de;border-radius:16px;padding:clamp(18px,2.5vw,26px);box-shadow:0 4px 16px #18372c0b;
+}
+.workspace-overview .workspace-insight-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.workspace-overview .workspace-insights h2{font:700 21px/1.25 Manrope,system-ui,sans-serif;margin:0;color:#203337}
+.workspace-overview .workspace-insights p{font-size:14px;color:#43575c;margin:5px 0 0}
+.workspace-overview .workspace-insight-total{white-space:nowrap;color:#37645b;font-size:13px}
+.workspace-overview .workspace-insight-total strong{font-size:23px;color:#206861}
+.workspace-overview .workspace-chart{display:flex;gap:3px;height:19px;overflow:hidden;border-radius:6px;margin:22px 0 18px}
+.workspace-overview .workspace-chart span{min-width:0}
+.workspace-overview .workspace-chart-key{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
+.workspace-overview .workspace-chart-key li{display:flex;align-items:center;gap:8px;color:#34474a;font-size:14px;min-width:0}
+.workspace-overview .workspace-chart-dot{width:10px;height:10px;border-radius:3px;flex:none}
+.workspace-overview .workspace-chart-key strong{margin-left:auto;color:#203337}
+.workspace-overview .workspace-mix-footer{border-top:1px solid #e0e9e5;margin-top:18px;padding-top:13px;color:#43575c;font-size:14px}
+.workspace-overview .workspace-booking-summary{display:flex;flex-direction:column;align-items:flex-start}
+.workspace-overview .workspace-booking-number{display:flex;align-items:baseline;gap:8px;margin:18px 0 10px;color:#206861}
+.workspace-overview .workspace-booking-number strong{font:800 46px/1 Manrope,system-ui,sans-serif;color:#206861!important}
+.workspace-overview .workspace-booking-detail{display:flex;justify-content:space-between;gap:10px;width:100%;border-top:1px solid #e0e9e5;padding:12px 0;color:#43575c;font-size:14px}
+.workspace-overview .workspace-summary-link{color:#206861;font-size:14px;font-weight:700;text-decoration:none;margin-top:auto;padding-top:8px}
+.workspace-overview .workspace-summary-link:hover{text-decoration:underline}
+@media(max-width:900px){
+  .workspace-overview.admin-page{grid-template-columns:1fr;margin:0}
+  .workspace-overview .admin-side{padding:14px 16px;display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px}
+  .workspace-overview .admin-side .brand{padding:0;margin-right:8px}
+  .workspace-overview .admin-side-label,.workspace-overview .admin-side-bottom{display:none}
+  .workspace-overview .admin-side nav{display:flex;flex-wrap:wrap;gap:4px}
+  .workspace-overview .admin-side .admin-nav{padding:8px 10px;font-size:13px}
+}
+@media(max-width:620px){
+  .workspace-overview .workspace-insights{grid-template-columns:1fr}
+  .workspace-overview .workspace-chart-key{grid-template-columns:1fr}
+}
