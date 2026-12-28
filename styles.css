@@ -479,3 +479,12 @@ html[data-theme="dark"] .btn-primary{background:#277c75!important;color:#fff!imp
 /* Keep page copy crisp and high-contrast on the white interface. */
 #app .page h1,#app .page h2,#app .page h3,#app .page .section-heading h2,#app .page>.page-title{color:#253337!important;text-shadow:none!important}
 #app .page .muted,#app .page .section-heading p,#app .page .info-hero>p:not(.eyebrow),#app .page .detail-copy>p,#app .page .signup-intro>.muted,#app .page .login-story>p:not(.eyebrow),#app .page .provider-info p,#app .page .provider-meta{color:#58696f!important;text-shadow:none!important}
+/* Automatic, caption-free photo carousel for the KNUST service finder. */
+.discover-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,.92fr);align-items:center;gap:24px;margin:0 0 24px}
+.discover-hero-copy{min-width:0}
+.discover-showcase{position:relative;isolation:isolate;overflow:hidden;height:clamp(180px,24vw,260px);border:1px solid var(--line);border-radius:20px;background:var(--mint);box-shadow:0 12px 28px #20393718}
+.discover-slide{position:absolute;inset:0;opacity:0;transition:opacity .75s ease;pointer-events:none}
+.discover-slide.is-active{opacity:1}
+.discover-slide img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){.discover-hero{grid-template-columns:1fr;gap:14px}.discover-showcase{height:190px;border-radius:16px}}
+@media(prefers-reduced-motion:reduce){.discover-slide{transition:none}}
