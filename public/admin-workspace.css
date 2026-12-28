@@ -83,3 +83,19 @@ body.admin-mode #app .admin-provider-row small{
   text-shadow:none!important;
 }
 body.admin-mode #app .admin-table td strong{font-weight:700}
+
+body.admin-mode #app .workspace-student-link{
+  display:inline-flex;align-items:center;gap:10px;flex:none;
+  padding:6px 12px 6px 6px;min-height:44px;border:1px solid #b9d7d0;
+  border-radius:12px;background:#fff;color:#205f58!important;
+  font:700 14px/1.2 'DM Sans',system-ui,sans-serif;text-decoration:none;
+  box-shadow:0 2px 7px #18372c0d;transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+body.admin-mode #app .workspace-student-link .workspace-link-icon{
+  display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:#e1f0eb;color:#206861;
+}
+body.admin-mode #app .workspace-student-link svg{display:block;width:18px;height:18px;flex:none}
+body.admin-mode #app .workspace-student-link .workspace-link-arrow{width:15px;height:15px;color:#377b71}
+body.admin-mode #app .workspace-student-link:hover{background:#f1f8f5;border-color:#76a99d;box-shadow:0 4px 12px #18372c18}
+body.admin-mode #app .workspace-student-link:focus-visible{outline:3px solid #277c75;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){body.admin-mode #app .workspace-student-link{transition:none}}
