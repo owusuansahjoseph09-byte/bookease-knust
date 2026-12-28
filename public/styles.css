@@ -540,3 +540,18 @@ html[data-theme="dark"] .btn-primary{background:#277c75!important;color:#fff!imp
 /* Signup welcome photo */
 .signup-welcome-photo{display:block;width:100%;height:clamp(220px,25vw,290px);object-fit:cover;object-position:center 35%;border:1px solid #dbe4e2;border-radius:22px;box-shadow:0 16px 34px #193c3512}
 @media(max-width:760px){.signup-welcome-photo{height:clamp(205px,58vw,280px);object-position:center 34%}}
+
+.detail-img{background-image:var(--provider-image,linear-gradient(135deg,#e2ede9,#cbded7));background-size:cover;background-position:center}
+.admin-database-page .admin-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.admin-database-search{display:grid;gap:8px;margin:20px 0}
+.admin-database-search span{font-size:13px;font-weight:700}
+.admin-database-search input{width:100%;max-width:620px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:14px 'DM Sans',sans-serif}
+.admin-database-section[hidden]{display:none!important}
+.admin-database-table{min-width:760px;font-size:13px;white-space:normal}
+.admin-database-table th{font-size:11px}
+.admin-database-table td{vertical-align:top;min-width:80px;max-width:360px;white-space:normal;overflow-wrap:anywhere;line-height:1.45}
+.admin-database-table td small{font-size:11px}
+@media(max-width:900px){.admin-database-page .admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.admin-database-page .admin-stats{grid-template-columns:1fr}}
+
+.info-card-photo{display:block;width:100%;height:138px;object-fit:cover;object-position:center 42%;border-radius:13px;margin:0 0 17px}
