@@ -12,3 +12,52 @@
   .workspace-overview .admin-side nav .admin-nav{margin:0}
   .workspace-overview .admin-top{align-items:flex-start;gap:10px;flex-wrap:wrap}
 }
+
+/* Admin surfaces and forms */
+.admin-mode .admin-page{background:#f5f7f6;color:#253337}
+.admin-mode .admin-side,.admin-mode .admin-card,.admin-mode .admin-stat{background:#fff!important;background-image:none!important;color:#253337!important;border-color:#dce5e2!important;box-shadow:0 4px 16px #18372c0d!important;backdrop-filter:none}
+.admin-mode .admin-stat::before,.admin-mode .admin-welcome::before{display:none!important}
+.admin-mode .admin-top h1{font:800 clamp(28px,3vw,38px)/1.15 Manrope,system-ui,sans-serif;color:#253337!important;text-shadow:none!important}
+.admin-mode .admin-card h2,.admin-mode .admin-edit-head strong{font-weight:700;color:#253337!important}
+.admin-mode .admin-card-head h2{font-size:22px;line-height:1.3}
+.admin-mode .admin-card-head p,.admin-mode .admin-edit-head small,.admin-mode .admin-services label span{font-size:14px;color:#596b70!important;line-height:1.5}
+.admin-mode .admin-main{padding:clamp(20px,3vw,40px)}
+.admin-mode .admin-side .admin-nav{border:1px solid transparent;border-radius:10px;transition:background-color .18s ease,color .18s ease,border-color .18s ease}
+.admin-mode .admin-side .admin-nav.active,.admin-mode .admin-side .admin-nav[aria-current="page"]{background:#e2f1ed!important;color:#185e57!important;border-color:#b9dad2;font-weight:700}
+.admin-mode .admin-side .admin-nav:hover{background:#edf5f2!important;color:#185e57!important}
+.admin-mode .btn{transition:background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease}
+.admin-mode .btn-primary{background:#277c75!important;color:#fff!important;border-color:#277c75!important}
+.admin-mode .btn-primary:hover{background:#206861!important;border-color:#206861!important}
+.admin-mode .admin-provider-directory.admin-card{display:grid;gap:18px;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+.admin-mode .admin-edit-form{grid-template-columns:minmax(110px,160px) minmax(0,1fr);gap:22px;padding:clamp(16px,2.5vw,26px);border:1px solid #dce5e2;border-radius:16px;background:#fff;box-shadow:0 4px 16px #18372c0d;transition:box-shadow .18s ease,border-color .18s ease}
+.admin-mode .admin-edit-form:hover{border-color:#b8d4cd;box-shadow:0 8px 22px #18372c14}
+.admin-mode .admin-edit-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;overflow:hidden}
+.admin-mode .admin-edit-head{gap:12px;margin-bottom:18px}
+.admin-mode .admin-edit-head strong{font-size:20px;line-height:1.3}
+.admin-mode .admin-edit-form .form-grid{gap:16px}
+.admin-mode .admin-edit-form .field{font-size:14px;font-weight:600;gap:7px;margin:0;color:#34474a}
+.admin-mode .admin-edit-form .field input,.admin-mode .admin-edit-form .field textarea{font-size:15px;line-height:1.5;padding:11px 13px;background:#fff!important;color:#253337!important;border:1px solid #cfdcd8;border-radius:10px}
+.admin-mode .admin-services{gap:8px;margin:20px 0}
+.admin-mode .admin-services label{font-size:14px;font-weight:600;gap:12px;padding:10px 0;border-bottom:1px solid #e4ebe8}
+.admin-mode [data-remove-service]{background:transparent!important;color:#a33e36!important;border:1px solid #dcbab5!important;border-radius:9px;transition:background-color .18s ease,color .18s ease,border-color .18s ease}
+.admin-mode [data-remove-service]:hover{background:#b53d35!important;border-color:#b53d35!important;color:#fff!important}
+.admin-mode .admin-provider-row img,.admin-mode .workspace-provider-photo{width:64px;height:48px;aspect-ratio:4/3;object-fit:cover;border-radius:9px;flex:none}
+.admin-mode .admin-provider-row{gap:12px;padding:12px 0}
+.admin-mode .admin-provider-row strong{font-size:15px}
+.admin-mode .admin-provider-row small{font-size:13px;color:#596b70!important}
+.admin-mode .admin-table{font-size:14px}
+.admin-mode .admin-table th,.admin-mode .admin-table td{padding:12px 10px}
+.admin-mode .admin-table th,.admin-mode .admin-table td small{font-size:12px;color:#596b70!important}
+.admin-mode .admin-welcome{background:#e3f1ed!important;color:#205d56!important;border:1px solid #c5ded7}
+.admin-mode .admin-welcome p,.admin-mode .admin-date{color:#38665e!important}
+@media(max-width:700px){
+  .admin-mode .admin-edit-form{grid-template-columns:1fr;gap:14px;padding:16px}
+  .admin-mode .admin-edit-photo{max-width:200px}
+  .admin-mode .admin-edit-form .form-grid{grid-template-columns:1fr;gap:12px}
+  .admin-mode .admin-services label{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  .admin-mode .admin-services label button{grid-column:2}
+  .admin-mode .admin-main{padding:18px 14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .admin-mode .admin-side .admin-nav,.admin-mode .btn,.admin-mode .admin-edit-form,.admin-mode [data-remove-service]{transition:none}
+}

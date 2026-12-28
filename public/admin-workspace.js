@@ -20,7 +20,7 @@ function renderAdminWorkspace({ bookings, providers, categories }) {
     <td><span class="admin-status">${escapeText(booking.status)}</span></td>
   </tr>`).join('');
   const providerRows = providers.slice(0, 6).map(provider => `<div class="admin-provider-row">
-    <span class="workspace-provider-initial" aria-hidden="true">${escapeText(provider.name?.charAt(0) || 'P')}</span>
+    <img class="workspace-provider-photo" src="${escapeText(providerPhoto(provider))}" alt="" loading="lazy" decoding="async">
     <span><strong>${escapeText(provider.name)}</strong><small>${escapeText(provider.category)} · ${escapeText(provider.location)}</small></span>
     <span class="admin-status">Listed</span>
   </div>`).join('');
