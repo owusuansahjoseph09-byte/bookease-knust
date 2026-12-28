@@ -1,0 +1,14 @@
+.workspace-overview .admin-side nav{display:grid;gap:5px}
+.workspace-overview .admin-top h1{margin:0}
+.workspace-overview .workspace-date{margin:5px 0 0;color:#52666a;font-size:14px}
+.workspace-overview .admin-stats{margin:22px 0}
+.workspace-overview .workspace-provider-initial{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:10px;background:#e0efeb;color:#206861;font-weight:800}
+.workspace-overview .workspace-empty{padding:20px 0;color:#52666a}
+.workspace-overview .workspace-shortcuts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.workspace-overview .workspace-shortcuts a{color:#206861;background:#fff;border:1px solid #dbe4e2;border-radius:10px;padding:10px 14px;font-weight:700;text-decoration:none}
+.workspace-overview .workspace-shortcuts a:hover{background:#e0efeb}
+@media(max-width:760px){
+  .workspace-overview .admin-side nav{display:flex;flex-wrap:wrap;gap:5px}
+  .workspace-overview .admin-side nav .admin-nav{margin:0}
+  .workspace-overview .admin-top{align-items:flex-start;gap:10px;flex-wrap:wrap}
+}
