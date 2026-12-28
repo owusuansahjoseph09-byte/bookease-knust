@@ -555,3 +555,6 @@ html[data-theme="dark"] .btn-primary{background:#277c75!important;color:#fff!imp
 @media(max-width:520px){.admin-database-page .admin-stats{grid-template-columns:1fr}}
 
 .info-card-photo{display:block;width:100%;height:138px;object-fit:cover;object-position:center 42%;border-radius:13px;margin:0 0 17px}
+
+.admin-side .admin-nav:not(.active){color:#3d4a4d!important}
+.admin-side .admin-nav:not(.active):hover{background:#e5f1ef!important;color:#206861!important}
