@@ -41,7 +41,7 @@ function renderAdminWorkspace({ bookings, providers, categories }) {
           <div class="workspace-mix-footer"><strong>${serviceCount}</strong> services across <strong>${categoryCounts.length}</strong> categories</div>
         </section>
         <section class="workspace-booking-summary" aria-labelledby="workspace-bookings-title">
-          <h2 id="workspace-bookings-title">Booking activity</h2><p>Current booking records</p>
+          <h2 id="workspace-bookings-title">Booking activity</h2>
           <div class="workspace-booking-number"><strong>${activeBookings.length}</strong><span>active</span></div>
           <div class="workspace-booking-detail"><span>Cancelled</span><strong>${cancelledCount}</strong></div>
           <a href="#admin-bookings" class="workspace-summary-link">Open bookings <span aria-hidden="true">→</span></a>
