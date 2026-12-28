@@ -502,3 +502,9 @@ html[data-theme="dark"] .btn-primary{background:#277c75!important;color:#fff!imp
 .faq-section summary{color:#253337!important;text-shadow:none!important}
 .faq-section details p{color:#58696f!important;text-shadow:none!important}
 .day.disabled,.time-slot.disabled{color:#65757b!important;opacity:1}
+.info-hero-with-photo{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.82fr);align-items:center;gap:clamp(18px,4vw,42px);padding:28px 0 26px}
+.info-hero-with-photo .info-hero-copy{min-width:0}
+.info-hero-with-photo .info-hero-copy>p:not(.eyebrow){max-width:680px}
+.info-hero-image{display:block;width:100%;height:clamp(210px,25vw,310px);object-fit:cover;object-position:center;border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 28px #20393718}
+.price-provider-photo{display:block;width:100%;height:clamp(150px,16vw,210px);object-fit:cover;object-position:center 38%;border-radius:12px;margin:0 0 16px}
+@media(max-width:760px){.info-hero-with-photo{grid-template-columns:1fr;gap:14px;padding-top:18px}.info-hero-image{height:210px}.price-provider-photo{height:185px}}
