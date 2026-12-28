@@ -31,7 +31,7 @@ function renderAdminWorkspace({ bookings, providers, categories }) {
     <aside class="admin-side"><a class="brand" href="#home"><span class="brand-icon"><img class="brand-crest" src="knust-crest-mark.png" alt="KNUST crest"></span><span>Book<span class="brand-accent">Ease</span></span></a>
       <p class="admin-side-label">Workspace</p>
       <nav aria-label="Admin workspace">${nav.map(([href, label]) => `<a class="admin-nav ${href === '#admin' ? 'active' : ''}" href="${href}" ${href === '#admin' ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
-      <div class="admin-side-bottom"><span class="admin-avatar">K</span><span>KNUST administrator<small>BookEase workspace</small></span></div>
+      <div class="admin-side-bottom"><span class="admin-avatar" aria-hidden="true"><img src="knust-crest-mark.png" alt=""></span><span>KNUST administrator<small>BookEase workspace</small></span></div>
     </aside>
     <section class="admin-main"><div class="admin-top"><div><h1>Workspace overview</h1><p class="workspace-date">${new Date().toLocaleDateString('en-GH',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p></div><a class="workspace-student-link" href="#home"><span class="workspace-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10H6V10"/><path d="M9 20v-7h6v7"/></svg></span><span>Student site</span><svg class="workspace-link-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a></div>
       <div class="workspace-insights">
