@@ -536,3 +536,7 @@ html[data-theme="dark"] .btn-primary{background:#277c75!important;color:#fff!imp
 #app .how-carousel-stage>.how-slide.is-active .how-photo img{transform:scale(1.045)}
 @media(max-width:760px){#app .how-carousel-stage{height:min(72vh,540px);min-height:340px;border-radius:20px}}
 @media(prefers-reduced-motion:reduce){#app .how-carousel-stage>.how-slide{transition:none!important}#app .how-carousel-stage>.how-slide .how-photo img{transition:none}}
+
+/* Signup welcome photo */
+.signup-welcome-photo{display:block;width:100%;height:clamp(220px,25vw,290px);object-fit:cover;object-position:center 35%;border:1px solid #dbe4e2;border-radius:22px;box-shadow:0 16px 34px #193c3512}
+@media(max-width:760px){.signup-welcome-photo{height:clamp(205px,58vw,280px);object-position:center 34%}}
