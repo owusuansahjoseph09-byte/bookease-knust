@@ -18,7 +18,7 @@ const seed = [
 {id:'cut-above',name:'Queens Barbershop',category:'Barbershops',price:50,location:'Ayeduase · near KNUST',rating:4.7,image:'https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1000&q=85',about:'Friendly barbers and dependable cuts near the KNUST campus.',services:[['Student haircut',50,'25 min'],['Fade & finish',75,'35 min'],['Beard tidy',40,'15 min']]},
 {id:'wellness-room',name:'Ayeduase Wellness Clinic',category:'Clinics',price:0,location:'Ayeduase · near KNUST',rating:4.8,image:'https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=1000&q=85',about:'Wellbeing appointments near KNUST. Contact the facility to confirm availability.',services:[['Wellbeing check-in',0,'30 min'],['Lifestyle consultation',0,'40 min'],['Student support session',0,'45 min']]}
 ];
-app.use(helmet({contentSecurityPolicy:false}));app.use(express.json({limit:'32kb'}));app.use('/api/auth',rateLimit({windowMs:15*60*1000,limit:30,standardHeaders:true,legacyHeaders:false}));app.use('/api/contact',rateLimit({windowMs:60*60*1000,limit:8,standardHeaders:true,legacyHeaders:false}));
+app.use(helmet({contentSecurityPolicy:false}));app.use(express.json({limit:'32kb'}));app.use('/api/auth',rateLimit({windowMs:15*60*1000,limit:30,standardHeaders:true,legacyHeaders:false,handler:(req,res)=>res.status(429).json({error:'Too many sign-in or sign-up attempts. Please wait and try again.'})}));app.use('/api/contact',rateLimit({windowMs:60*60*1000,limit:8,standardHeaders:true,legacyHeaders:false}));
 let ready;
 function ensureReady(){if(!ready)ready=initialize().catch(error=>{ready=null;throw error});return ready}
 app.use(asyncRoute(async(req,res,next)=>{await ensureReady();next()}));
