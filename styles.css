@@ -488,3 +488,17 @@ html[data-theme="dark"] .btn-primary{background:#277c75!important;color:#fff!imp
 .discover-slide img{display:block;width:100%;height:100%;object-fit:cover}
 @media(max-width:760px){.discover-hero{grid-template-columns:1fr;gap:14px}.discover-showcase{height:190px;border-radius:16px}}
 @media(prefers-reduced-motion:reduce){.discover-slide{transition:none}}
+
+/* Final light-theme contrast pass for washed-out navigation and secondary copy. */
+:root{--muted:#58696f}
+.desktop-nav a{background:#e7f1ef!important;border:1px solid #a9c9c4!important;color:#253337!important;text-shadow:none!important}
+.desktop-nav a:hover,.desktop-nav a.active{background:#277c75!important;border-color:#206861!important;color:#fff!important}
+.footer-links a,footer,.footer-year{color:#58696f!important;text-shadow:none!important}
+.site-search input::placeholder,.field input::placeholder,.field textarea::placeholder{color:#58696f!important;opacity:1}
+.admin-side-label,.admin-side-bottom small,.admin-stat-head>span:first-child,.admin-stat small,.signup-benefits small,.signup-demo-note{color:#58696f!important}
+.admin-welcome{background:linear-gradient(115deg,#206861,#277c75 70%,#277c75)!important;color:#fff!important}
+.admin-welcome p,.admin-date{color:#fff!important}
+.faq-section details{border-color:#cbd7d4!important}
+.faq-section summary{color:#253337!important;text-shadow:none!important}
+.faq-section details p{color:#58696f!important;text-shadow:none!important}
+.day.disabled,.time-slot.disabled{color:#65757b!important;opacity:1}
