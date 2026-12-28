@@ -61,3 +61,25 @@
 @media(prefers-reduced-motion:reduce){
   .admin-mode .admin-side .admin-nav,.admin-mode .btn,.admin-mode .admin-edit-form,.admin-mode [data-remove-service]{transition:none}
 }
+
+/* Keep text on the white admin surfaces readable in every theme. */
+body.admin-mode #app .admin-card strong,
+body.admin-mode #app .admin-card h2,
+body.admin-mode #app .admin-card h3,
+body.admin-mode #app .admin-table td strong,
+body.admin-mode #app .admin-provider-row strong,
+body.admin-mode #app .admin-edit-head strong{
+  color:#203337!important;
+  opacity:1!important;
+  text-shadow:none!important;
+}
+body.admin-mode #app .admin-table td,
+body.admin-mode #app .admin-table th,
+body.admin-mode #app .admin-table td small,
+body.admin-mode #app .admin-card-head p,
+body.admin-mode #app .admin-provider-row small{
+  color:#43575c!important;
+  opacity:1!important;
+  text-shadow:none!important;
+}
+body.admin-mode #app .admin-table td strong{font-weight:700}
