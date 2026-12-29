@@ -15,9 +15,12 @@ CREATE TABLE IF NOT EXISTS provider_applications (
   user_id UUID NOT NULL UNIQUE REFERENCES users(id) ON DELETE CASCADE,
   business_name TEXT NOT NULL, category TEXT NOT NULL, location TEXT NOT NULL, about TEXT NOT NULL,
   service_name TEXT NOT NULL, price INTEGER NOT NULL DEFAULT 0,
+  logo TEXT,
   status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected')),
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), reviewed_at TIMESTAMPTZ
 );
+
+ALTER TABLE provider_applications ADD COLUMN IF NOT EXISTS logo TEXT;
 
 CREATE TABLE IF NOT EXISTS sessions (
   token_hash TEXT PRIMARY KEY,

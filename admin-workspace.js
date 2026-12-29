@@ -8,6 +8,7 @@ function loadBusinessApplications() {
     if (!rows.length) { container.innerHTML = '<p class="application-message">No business applications yet.</p>'; return; }
     container.innerHTML = rows.map(row => `<article class="application-entry">
       <div class="application-heading"><div><h3>${esc(row.business_name)}</h3><p>${esc(row.category)} · ${esc(row.location)}</p></div><span class="admin-status">${esc(row.status)}</span></div>
+      ${row.logo ? `<img class="application-logo" src="${esc(row.logo)}" alt="${esc(row.business_name)} logo">` : '<p class="application-message">No logo submitted.</p>'}
       <p>${esc(row.about)}</p><div class="application-details"><span>${esc(row.contact_name)}</span><span>${esc(row.email)}</span><span>${esc(row.phone || '')}</span></div>
       <p><strong>${esc(row.service_name)}</strong> · ${money(row.price)}</p>
       ${row.status === 'pending' ? `<div class="application-actions"><button type="button" class="btn btn-primary" data-application-id="${esc(row.id)}" data-application-status="approved">Approve</button><button type="button" class="btn" data-application-id="${esc(row.id)}" data-application-status="rejected">Reject</button></div>` : ''}

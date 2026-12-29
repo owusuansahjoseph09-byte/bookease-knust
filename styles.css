@@ -613,3 +613,12 @@ html[data-theme="dark"] .btn-primary{background:#277c75!important;color:#fff!imp
 #app .admin-login-form .field{margin:0}
 #app .admin-login-form>.btn{width:100%;min-height:48px}
 #app .admin-login-form .signup-message{margin:0;min-height:1.2em}
+
+/* Business logos */
+.business-logo-form{display:grid;gap:12px;max-width:440px;margin:18px 0}
+.business-logo-form .field{margin:0}
+.business-logo-form .btn{justify-self:start}
+.business-logo-preview,.application-logo{display:block;width:96px;height:96px;object-fit:contain;background:#fff;border:1px solid #d5e1dc;border-radius:12px;padding:5px}
+.application-logo{width:76px;height:76px;margin:10px 0}
+img[src^="data:image/"]{object-fit:contain!important;background:#fff}
+.detail-img.business-logo-image{background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;background-color:#fff!important}
