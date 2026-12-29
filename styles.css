@@ -687,3 +687,7 @@ img[src^="data:image/"]{object-fit:contain!important;background:#fff}
   #app .how-carousel-stage>.how-slide .how-slide-head{grid-row:2;flex-direction:row;gap:12px;padding:20px;min-height:132px}
 }
 @media(prefers-reduced-motion:reduce){#app .how-slide.is-active .how-slide-head{animation:none}}
+
+/* Readable text in the booking guide */
+#app .how .how-slide-copy p{color:#35494e!important;opacity:1!important;text-shadow:none!important}
+#app .how .how-slide-copy h3,#app .how .how-title{color:#253337!important;text-shadow:none!important}
