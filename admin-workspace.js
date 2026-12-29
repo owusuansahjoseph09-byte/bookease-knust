@@ -29,7 +29,7 @@ function renderAdminWorkspace({ bookings, providers, categories }) {
   </div>`).join('');
   return `<div class="admin-page workspace-overview">
     <aside class="admin-side"><a class="brand" href="#home"><span class="brand-icon"><img class="brand-crest" src="knust-crest-mark.png" alt="KNUST crest"></span><span>Book<span class="brand-accent">Ease</span></span></a>
-      <p class="admin-side-label">Workspace</p>
+
       <nav aria-label="Admin workspace">${nav.map(([href, label]) => `<a class="admin-nav ${href === '#admin' ? 'active' : ''}" href="${href}" ${href === '#admin' ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
       <div class="admin-side-bottom"><span class="admin-avatar" aria-hidden="true"><img src="knust-crest-mark.png" alt=""></span><span>KNUST administrator<small>BookEase workspace</small></span></div>
     </aside>
