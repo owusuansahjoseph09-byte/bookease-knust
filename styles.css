@@ -622,3 +622,9 @@ html[data-theme="dark"] .btn-primary{background:#277c75!important;color:#fff!imp
 .application-logo{width:76px;height:76px;margin:10px 0}
 img[src^="data:image/"]{object-fit:contain!important;background:#fff}
 .detail-img.business-logo-image{background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;background-color:#fff!important}
+
+/* Homepage headline transitions */
+.hero-headline .headline-morph-text{display:inline-block;max-width:100%;filter:blur(0);opacity:1;transform:translateY(0);transition:filter .18s ease,opacity .18s ease,transform .18s ease}
+.hero-headline .headline-morph-text.is-changing{filter:blur(7px);opacity:0;transform:translateY(-5px)}
+@media(max-width:600px){.hero-headline .headline-copy{min-height:2.4em}}
+@media(prefers-reduced-motion:reduce){.hero-headline .headline-morph-text{transition:none;filter:none;transform:none}}
