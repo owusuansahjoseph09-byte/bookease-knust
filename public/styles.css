@@ -663,3 +663,9 @@ img[src^="data:image/"]{object-fit:contain!important;background:#fff}
   #app .how-stagger-slices{display:none}
   #app .how-slide.is-active .how-stagger-slice{animation:none}
 }
+
+/* Search controls */
+.search-icon{display:block;width:20px;height:20px;flex:none}
+.site-search button{display:grid;place-items:center;align-self:stretch;min-width:38px;cursor:pointer}
+.searchbox .search-leading{display:grid;place-items:center;color:#277c75;flex:none}
+.searchbox .search-leading .search-icon{width:19px;height:19px}
