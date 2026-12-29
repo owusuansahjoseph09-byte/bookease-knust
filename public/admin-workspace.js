@@ -24,9 +24,11 @@ function renderAdminWorkspace({ bookings, providers, categories }) {
     counts.set(category, (counts.get(category) || 0) + 1);
     return counts;
   }, new Map())].sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-  const chartColors = ['#206861','#3b887d','#65a79b','#8dbeb1','#b1d4c8','#d0e5dc'];
-  const chartSegments = categoryCounts.map(([category,count],index) => `<span style="flex:${count};background:${chartColors[index%chartColors.length]}" title="${escapeText(category)}: ${count}"></span>`).join('');
-  const categoryRows = categoryCounts.map(([category,count],index) => `<li><span class="workspace-chart-dot" style="background:${chartColors[index%chartColors.length]}"></span><span>${escapeText(category)}</span><strong>${count}</strong></li>`).join('');
+  const chartColors = {Barbershops:'#346bb0',Clinics:'#228577',Photography:'#7852ad',Salons:'#bd536f',Other:'#a66b18'};
+  const fallbackColors = ['#346bb0','#228577','#7852ad','#bd536f','#a66b18'];
+  const categoryColor = (category,index) => chartColors[category] || fallbackColors[index % fallbackColors.length];
+  const chartSegments = categoryCounts.map(([category,count],index) => `<span style="flex:${count};background:${categoryColor(category,index)}" title="${escapeText(category)}: ${count}"></span>`).join('');
+  const categoryRows = categoryCounts.map(([category,count],index) => `<li><span class="workspace-chart-dot" style="background:${categoryColor(category,index)}"></span><span>${escapeText(category)}</span><strong>${count}</strong></li>`).join('');
   const cancelledCount = bookings.length - activeBookings.length;
   const nav = [
     ['#admin', 'Overview'], ['#admin-providers', 'Providers & services'],
