@@ -1,4 +1,20 @@
 // Presentation for the existing BookEase administrator workspace.
+function renderDatabaseIndex(groups) {
+  return `<nav class="workspace-record-index" aria-label="Database record sections">
+    ${groups.map(([name, count]) => `<button type="button" data-db-jump="${name}"><span>${name}</span><strong>${count}</strong><span aria-hidden="true">→</span></button>`).join('')}
+  </nav>`;
+}
+document.addEventListener('click', event => {
+  const button = event.target.closest('[data-db-jump]');
+  if (!button) return;
+  const section = [...document.querySelectorAll('[data-db-section]')].find(item => item.dataset.dbName === button.dataset.dbJump);
+  if (!section) return;
+  if (section.hidden) {
+    const search = document.querySelector('[data-admin-database-search]');
+    if (search) { search.value = ''; search.dispatchEvent(new Event('input', {bubbles:true})); }
+  }
+  section.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
+});
 function renderAdminWorkspace({ bookings, providers, categories }) {
   const escapeText = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const activeBookings = bookings.filter(booking => booking.status !== 'Cancelled');

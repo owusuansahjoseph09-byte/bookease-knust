@@ -58,6 +58,23 @@
   .admin-mode .admin-services label button{grid-column:2}
   .admin-mode .admin-main{padding:18px 14px}
 }
+
+.admin-database-page .workspace-record-index{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px;
+  border-top:1px solid #cbdcd5;border-bottom:1px solid #cbdcd5;margin:0 0 22px;
+}
+.admin-database-page .workspace-record-index button{
+  display:flex;align-items:center;gap:9px;min-width:0;padding:13px 4px;
+  border:0;border-bottom:1px solid #dce7e1;background:transparent;color:#34474a;
+  font:600 15px/1.35 'DM Sans',system-ui,sans-serif;text-align:left;cursor:pointer;
+}
+.admin-database-page .workspace-record-index button strong{margin-left:auto;color:#206861;font-size:17px}
+.admin-database-page .workspace-record-index button span:last-child{color:#47776d}
+.admin-database-page .workspace-record-index button:hover{color:#185e57;background:#e7f2ed}
+.admin-database-page .workspace-record-index button:focus-visible{outline:2px solid #277c75;outline-offset:2px}
+.admin-database-page [data-db-section]{scroll-margin-top:100px}
+@media(max-width:700px){.admin-database-page .workspace-record-index{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}}
+@media(max-width:420px){.admin-database-page .workspace-record-index button{font-size:13px;gap:5px}}
 @media(prefers-reduced-motion:reduce){
   .admin-mode .admin-side .admin-nav,.admin-mode .btn,.admin-mode .admin-edit-form,.admin-mode [data-remove-service]{transition:none}
 }
