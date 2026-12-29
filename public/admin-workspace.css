@@ -153,3 +153,27 @@ body.admin-mode #app .admin-side-bottom small{font-size:12px;line-height:1.35;co
 @media(max-width:520px){
   body.admin-mode #app .workspace-overview .admin-side .admin-side-bottom{margin:0}
 }
+
+body.admin-mode #app .admin-table .booking-reference{
+  display:inline-block;color:#173b37!important;background:#e3f1ec;
+  border:1px solid #c0dcd2;border-radius:7px;padding:4px 8px;
+  font:700 13px/1.4 'DM Sans',system-ui,sans-serif;letter-spacing:.02em;
+  opacity:1!important;text-shadow:none!important;
+}
+body.admin-mode #app .admin-side .brand{color:#203337!important;text-shadow:none!important}
+@media(max-width:900px){
+  body.admin-mode #app .admin-page{grid-template-columns:minmax(0,1fr);margin:0}
+  body.admin-mode #app .admin-side{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px;padding:12px 14px;border-right:0;border-bottom:1px solid #dce5e2}
+  body.admin-mode #app .admin-side .brand{padding:0 8px 0 0}
+  body.admin-mode #app .admin-side .admin-nav{padding:8px 10px;font-size:13px}
+  body.admin-mode #app .admin-side .admin-side-bottom{margin:0 0 0 auto;padding:6px 9px}
+  body.admin-mode #app .admin-main{min-width:0;padding:18px 14px}
+}
+@media(max-width:700px){
+  body.admin-mode #app .admin-table:not(.admin-database-table),
+  body.admin-mode #app .admin-table:not(.admin-database-table) tbody{display:block;width:100%;white-space:normal}
+  body.admin-mode #app .admin-table:not(.admin-database-table) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  body.admin-mode #app .admin-table:not(.admin-database-table) tr{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding:14px 0;border-bottom:1px solid #dce5e2}
+  body.admin-mode #app .admin-table:not(.admin-database-table) td{display:block;padding:0;border:0;overflow-wrap:anywhere}
+  body.admin-mode #app .admin-table:not(.admin-database-table) td small{margin-top:3px}
+}
