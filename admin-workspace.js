@@ -1,4 +1,43 @@
 // Presentation for the existing BookEase administrator workspace.
+function loadBusinessApplications() {
+  const container = document.querySelector('[data-business-applications]');
+  if (!container) return;
+  container.innerHTML = '<p class="application-message">Loading applications…</p>';
+  api('/api/admin/provider-applications').then(rows => {
+    if (!container.isConnected) return;
+    if (!rows.length) { container.innerHTML = '<p class="application-message">No business applications yet.</p>'; return; }
+    container.innerHTML = rows.map(row => `<article class="application-entry">
+      <div class="application-heading"><div><h3>${esc(row.business_name)}</h3><p>${esc(row.category)} · ${esc(row.location)}</p></div><span class="admin-status">${esc(row.status)}</span></div>
+      <p>${esc(row.about)}</p><div class="application-details"><span>${esc(row.contact_name)}</span><span>${esc(row.email)}</span><span>${esc(row.phone || '')}</span></div>
+      <p><strong>${esc(row.service_name)}</strong> · ${money(row.price)}</p>
+      ${row.status === 'pending' ? `<div class="application-actions"><button type="button" class="btn btn-primary" data-application-id="${esc(row.id)}" data-application-status="approved">Approve</button><button type="button" class="btn" data-application-id="${esc(row.id)}" data-application-status="rejected">Reject</button></div>` : ''}
+    </article>`).join('');
+    container.querySelectorAll('[data-application-id]').forEach(button => button.addEventListener('click', async () => {
+      const entry = button.closest('.application-entry');
+      entry.querySelectorAll('button').forEach(control => control.disabled = true);
+      try {
+        await api(`/api/admin/provider-applications/${encodeURIComponent(button.dataset.applicationId)}`, {method:'PATCH',body:JSON.stringify({status:button.dataset.applicationStatus})});
+        if (button.dataset.applicationStatus === 'approved') {
+          try {
+            const listed = await api('/api/providers');
+            providers.splice(0, providers.length, ...listed);
+          } catch {
+            if (container.isConnected) loadBusinessApplications();
+            return;
+          }
+        }
+        if (container.isConnected && location.hash === '#admin-providers') render('admin-providers');
+      } catch (error) {
+        if (!entry.isConnected) return;
+        let message = entry.querySelector('.application-message');
+        if (!message) { message = document.createElement('p'); message.className = 'application-message'; entry.append(message); }
+        message.textContent = error.message;
+        entry.querySelectorAll('button').forEach(control => control.disabled = false);
+      }
+    }));
+  }).catch(error => { if (container.isConnected) container.textContent = error.message; });
+}
+
 function renderDatabaseIndex(groups) {
   return `<nav class="workspace-record-index" aria-label="Database record sections">
     ${groups.map(([name, count]) => `<button type="button" data-db-jump="${name}"><span>${name}</span><strong>${count}</strong><span aria-hidden="true">→</span></button>`).join('')}
