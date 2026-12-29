@@ -657,3 +657,13 @@ img[src^="data:image/"]{object-fit:contain!important;background:#fff}
 .site-search button{display:grid;place-items:center;align-self:stretch;min-width:38px;cursor:pointer}
 .searchbox .search-leading{display:grid;place-items:center;color:#277c75;flex:none}
 .searchbox .search-leading .search-icon{width:19px;height:19px}
+
+/* Liquid glass navigation indicator */
+.topbar .desktop-nav.liquid-nav{isolation:isolate}
+@media(min-width:761px){.topbar .desktop-nav.liquid-nav{position:relative}}
+.topbar .liquid-nav .nav-liquid-indicator{position:absolute;left:0;top:0;z-index:0;pointer-events:none;opacity:0;border:1px solid #ffffffd9;border-radius:999px;background:#d6eeeaad;box-shadow:inset 0 1px 2px #fff,inset 0 -2px 5px #277c752e,0 3px 10px #164b442b;backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);transition:transform .34s cubic-bezier(.2,.85,.25,1.15),width .28s ease,height .28s ease,opacity .18s ease;will-change:transform}
+.topbar .liquid-nav .nav-liquid-indicator.is-visible{opacity:1}
+.topbar .desktop-nav.liquid-nav a{position:relative;z-index:1;background:transparent!important;border-color:transparent!important;box-shadow:none!important;transform:none!important;color:#253337!important}
+.topbar .desktop-nav.liquid-nav a.active,.topbar .desktop-nav.liquid-nav a:hover,.topbar .desktop-nav.liquid-nav a:focus-visible{color:#17665e!important}
+@media(max-width:760px){.topbar .liquid-nav .nav-liquid-indicator{border-radius:12px}}
+@media(prefers-reduced-motion:reduce){.topbar .liquid-nav .nav-liquid-indicator{transition:opacity .1s ease;will-change:auto}}
