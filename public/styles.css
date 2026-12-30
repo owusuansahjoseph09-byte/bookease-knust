@@ -703,28 +703,17 @@ img[src^="data:image/"]{object-fit:contain!important;background:#fff}
 /* Readable text in the booking guide */
 #app .how .how-slide-copy p{color:#35494e!important;opacity:1!important;text-shadow:none!important}
 #app .how .how-slide-copy h3,#app .how .how-title{color:#253337!important;text-shadow:none!important}
-/* BookEase booking receipt printer */
-#app .how-printer{position:relative;align-self:center;width:min(100%,380px);margin:22px auto;padding:20px 20px 14px;border-radius:26px 26px 18px 18px;background:#277c75;border:1px solid #1c625c;box-shadow:inset 0 2px 0 #ffffff45,inset 0 -5px 0 #14564f,0 16px 28px #173a3526}
-#app .printer-display{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 15px;border-radius:15px;background:#173d39;color:#f3fffc;box-shadow:inset 0 2px 8px #071d1a70,0 1px #ffffff32}
-#app .printer-display span{display:flex;flex-direction:column;gap:3px}
-#app .printer-display b{font:700 15px/1.1 'DM Sans',sans-serif}
-#app .printer-display small{font:500 11px/1.2 'DM Sans',sans-serif;color:#b9d9d3}
-#app .printer-display i{width:11px;height:11px;border-radius:50%;background:#79d7a5;box-shadow:0 0 0 4px #79d7a522,0 0 12px #8be5b4}
-#app .printer-slot{position:relative;height:224px;margin:12px 10px 0;padding:0 12px;overflow:hidden;border-radius:8px 8px 0 0;background:#173d39;box-shadow:inset 0 4px 9px #071d1a78}
-#app .printer-receipt{height:211px;padding:14px 13px 12px;background:#fffdf8;color:#253337;font:500 12px/1.35 'DM Sans',sans-serif;box-shadow:0 3px 8px #071d1a35;transform:translateY(-105%);opacity:0}
-#app .how-slide.is-active .printer-receipt{animation:bookease-receipt-print 1.65s cubic-bezier(.2,.7,.25,1) .25s forwards}
-#app .receipt-brand{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:15px;color:#1d625b}
-#app .receipt-brand span{font-size:10px;letter-spacing:.07em;color:#52656a}
-#app .receipt-line{height:1px;margin:7px 0;background:#c8d6d2}
-#app .receipt-confirmed{display:block;font-size:12px;color:#1d625b}
-#app .receipt-row{display:flex;justify-content:space-between;gap:8px;margin-top:5px}
-#app .receipt-row span{color:#53666b}
-#app .receipt-row b{max-width:62%;text-align:right;overflow-wrap:anywhere}
-#app .receipt-total{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:11px}
-#app .receipt-total b{font-size:15px;color:#1d625b}
-#app .receipt-ref{margin-top:6px;text-align:center;font-size:10px;color:#52656a}
-#app .printer-cutter{height:12px;margin:0 9px;background:repeating-linear-gradient(135deg,#ecf6f3 0 7px,#c6e1dc 7px 14px);border-radius:0 0 3px 3px;box-shadow:0 2px 4px #123e3840}
-#app .printer-base-label{margin-top:9px;text-align:center;color:#e6f4f1;font:700 9px/1.2 'DM Sans',sans-serif;letter-spacing:.16em}
-@keyframes bookease-receipt-print{from{transform:translateY(-105%);opacity:0}to{transform:translateY(0);opacity:1}}
-@media(max-width:650px){#app .how-printer{width:min(100%,340px);margin:12px auto 18px;padding:16px 16px 12px;border-radius:22px 22px 16px 16px}#app .printer-slot{height:224px}}
-@media(prefers-reduced-motion:reduce){#app .printer-receipt{transform:none;opacity:1}#app .how-slide.is-active .printer-receipt{animation:none}}
+/* Real receipt photo on booking confirmation */
+#app .confirmation-complete{max-width:960px;text-align:left}
+#app .confirmation-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);grid-template-areas:'photo copy';align-items:center;gap:clamp(22px,4vw,48px)}
+#app .confirmation-photo{grid-area:photo;overflow:hidden;min-height:320px;border:1px solid #dce6e3;border-radius:20px;background:#e8efed;animation:confirmation-photo-in .65s cubic-bezier(.2,.7,.25,1) both}
+#app .confirmation-photo img{display:block;width:100%;height:100%;min-height:320px;object-fit:cover;object-position:center}
+#app .confirmation-copy{grid-area:copy;text-align:left}
+#app .confirmation-copy .success-icon{margin:0 0 16px}
+#app .confirmation-copy h1{margin:0 0 12px}
+#app .confirmation-copy>p:last-child{margin:0;color:#455b60;line-height:1.6}
+#app .confirmation-details{margin:24px 0 18px;text-align:left}
+#app .confirmation-actions{max-width:620px}
+@keyframes confirmation-photo-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:680px){#app .confirmation-complete{max-width:560px;margin:18px auto}#app .confirmation-hero{grid-template-columns:1fr;grid-template-areas:'copy' 'photo';gap:18px}#app .confirmation-photo,#app .confirmation-photo img{min-height:0;height:clamp(200px,58vw,320px)}#app .confirmation-copy .success-icon{width:54px;height:54px;font-size:25px;margin-bottom:12px}#app .confirmation-copy h1{font-size:clamp(28px,8vw,35px)}}
+@media(prefers-reduced-motion:reduce){#app .confirmation-photo{animation:none}}
