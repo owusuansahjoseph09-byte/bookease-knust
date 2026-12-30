@@ -723,3 +723,8 @@ img[src^="data:image/"]{object-fit:contain!important;background:#fff}
 #app .booking-access>p:not(.eyebrow){max-width:54ch;color:#455b60;line-height:1.6}
 #app .booking-access-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 @media(max-width:560px){#app .booking-access-actions{flex-direction:column}#app .booking-access-actions>*{width:100%}}
+/* Session-aware navigation sign out */
+#site-navigation .nav-logout{display:inline-flex;align-items:center;justify-content:center;min-height:40px;margin:0;padding:9px 15px;border:1px solid #a9c9c4;border-radius:999px;background:#e7f1ef;color:#253337;text-shadow:none;font:600 13px 'DM Sans',sans-serif;white-space:nowrap;cursor:pointer;transition:background .18s ease,color .18s ease,border-color .18s ease}
+#site-navigation .nav-logout:hover,#site-navigation .nav-logout:focus-visible{background:#277c75;color:#fff;border-color:#206861}
+#site-navigation .nav-logout[hidden]{display:none!important}
+@media(max-width:760px){.topbar .desktop-nav .nav-logout{display:flex;align-items:center;justify-content:flex-start;width:100%;min-height:48px;padding:12px 16px;text-align:left;font-size:15px;line-height:1.25;border-radius:12px}.topbar .desktop-nav .nav-logout[hidden]{display:none!important}}
