@@ -717,3 +717,9 @@ img[src^="data:image/"]{object-fit:contain!important;background:#fff}
 @keyframes confirmation-photo-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:680px){#app .confirmation-complete{max-width:560px;margin:18px auto}#app .confirmation-hero{grid-template-columns:1fr;grid-template-areas:'copy' 'photo';gap:18px}#app .confirmation-photo,#app .confirmation-photo img{min-height:0;height:clamp(200px,58vw,320px)}#app .confirmation-copy .success-icon{width:54px;height:54px;font-size:25px;margin-bottom:12px}#app .confirmation-copy h1{font-size:clamp(28px,8vw,35px)}}
 @media(prefers-reduced-motion:reduce){#app .confirmation-photo{animation:none}}
+/* Explain student-only booking access */
+#app .booking-access{max-width:680px;margin:28px auto;padding:clamp(24px,5vw,42px);text-align:left}
+#app .booking-access h1{margin:0 0 14px;font:800 clamp(28px,5vw,42px)/1.12 Manrope,sans-serif;color:#253337}
+#app .booking-access>p:not(.eyebrow){max-width:54ch;color:#455b60;line-height:1.6}
+#app .booking-access-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+@media(max-width:560px){#app .booking-access-actions{flex-direction:column}#app .booking-access-actions>*{width:100%}}
