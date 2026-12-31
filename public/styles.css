@@ -741,3 +741,15 @@ img[src^="data:image/"]{object-fit:contain!important;background:#fff}
 @media(max-width:560px){#app .payment-summary{gap:9px;padding:11px}#app .payment-photo-frame{width:68px;height:58px}#app .payment-summary-copy strong{font-size:14px}#app .payment-summary-copy small{font-size:12px}#app .payment-amount{font-size:16px;padding-left:8px}}
 @media(max-width:360px){#app .payment-photo-frame{width:54px;height:54px}#app .payment-summary{gap:7px;padding:10px}#app .payment-amount{font-size:15px;padding-left:6px}}
 @media(prefers-reduced-motion:reduce){#app .payment-summary{animation:none}}
+
+#site-navigation #nav-account[hidden]{display:none!important}
+.recovery-warning{margin:14px 0;padding:12px 14px;border-left:4px solid #b34b39;border-radius:8px;background:#fff1eb;color:#77382d;font-size:13px;font-weight:700;line-height:1.5}
+.recovery-codes-card{max-width:620px!important}
+.recovery-code-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px;margin:18px 0;padding-left:27px}
+.recovery-code-list li{padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink)}
+.recovery-code-list code{font:700 14px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.035em;white-space:nowrap}
+.recovery-code-actions{display:flex;gap:10px;margin:14px 0}
+.recovery-code-actions .btn{flex:1}
+.recovery-codes-confirm{display:flex;align-items:center;gap:10px;margin:12px 0 18px;color:var(--ink);font-size:14px;font-weight:700}
+.recovery-codes-confirm input{width:18px;height:18px;accent-color:var(--teal)}
+@media(max-width:520px){.recovery-code-list{grid-template-columns:1fr}.recovery-code-list li{padding:8px 10px}}
