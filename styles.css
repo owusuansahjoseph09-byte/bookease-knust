@@ -93,6 +93,20 @@
 @media print{body{background:#fff!important;color:#000!important;font:12pt Georgia,serif}.topbar,.menu-button,.theme-toggle,.site-search,.back-to-top,.cookie-banner,.toast,.btn,.footer-links,.footer-brand{display:none!important}.app-shell{max-width:none;padding:0}.page{padding:0}.panel,.provider-card,.info-card,.price-provider{box-shadow:none!important;border:1px solid #aaa!important;break-inside:avoid}.provider-img{height:90px}a{color:#000;text-decoration:none}.booking-progress{display:none}footer{border:0;padding:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+/* Keep the doctors' faces in frame across clinic cards and detail views. */
+#app .provider-img img[src*="doctor-blue-scrubs.png"],
+#app .provider-img img[src*="doctor-white-coat.png"],
+#app .editorial-card-photo[src*="doctor-blue-scrubs.png"],
+#app .editorial-card-photo[src*="doctor-white-coat.png"],
+#app .discover-slide img[src*="doctor-blue-scrubs.png"],
+#app .discover-slide img[src*="doctor-white-coat.png"],
+#app .price-provider-photo[src*="doctor-blue-scrubs.png"],
+#app .price-provider-photo[src*="doctor-white-coat.png"],
+#app .admin-edit-photo img[src*="doctor-blue-scrubs.png"],
+#app .admin-edit-photo img[src*="doctor-white-coat.png"]{object-position:center 14%}
+#app .detail-img.clinic[style*="doctor-blue-scrubs.png"],
+#app .detail-img.clinic[style*="doctor-white-coat.png"]{background-position:center 14%}
+
 /* Dark mode is a page backdrop option; keep BookEase surfaces and brand colors intact. */
 html[data-theme="dark"]{--ink:#253337;--muted:#718087;--teal:#277c75;--teal-dark:#206861;--mint:#e5f1ef;--line:#e1e9e7;--paper:#fff;--bg:#172421;--peach:#fff1e8;--peach-line:#f5d7c4;--shadow:0 18px 45px #0002}
 html[data-theme="dark"] body{background:#172421;color:#f4f8f7}
