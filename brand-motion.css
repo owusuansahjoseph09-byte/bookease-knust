@@ -1,0 +1,23 @@
+:root{--bookease-banner-blue:#1e2c59}
+.brand-motion-enter,.brand-motion-pulse{display:inline-flex;align-items:center;gap:10px}
+.brand-motion-enter{transform-origin:center;animation:bookease-logo-arrive 1s cubic-bezier(.2,.75,.25,1) both}
+.brand-motion-pulse{transform-origin:center;animation:bookease-logo-pulse 4s ease-in-out 1s infinite}
+@keyframes bookease-logo-arrive{from{opacity:0;transform:scale(.84)}to{opacity:1;transform:scale(1)}}
+@keyframes bookease-logo-pulse{0%,88%,100%{transform:scale(1)}92%{transform:scale(1.035)}96%{transform:scale(1)}}
+.auth-mode #app .signup-card>.brand .brand-icon,.auth-mode #app .login-story>.brand .brand-icon{animation:none!important;transform:none!important}
+.page.home-page{padding-top:0}
+.home-banner{width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;background:var(--bookease-banner-blue);color:#fff}
+.home-banner-stage{position:relative;width:min(100%,1280px);margin:0 auto;overflow:hidden;background:var(--bookease-banner-blue)}
+.home-banner-photo{display:block;width:100%;max-width:1280px;height:auto;object-fit:cover;object-position:center;transform-origin:center;animation:home-banner-photo-settle 1s cubic-bezier(.2,.7,.3,1) both}
+.home-banner-copy{position:absolute;z-index:2;inset:0 auto 0 clamp(24px,7.1vw,96px);width:min(58%,680px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:25px;color:#fff}
+.home-banner-copy h1{max-width:12ch;margin:0;color:#fff;font:800 clamp(2.65rem,5.2vw,4.5rem)/1.04 Manrope,sans-serif;letter-spacing:-.055em;text-wrap:balance;text-shadow:0 2px 18px rgba(5,12,39,.3);opacity:0;transform:translateY(22px);animation:home-banner-heading-in .8s cubic-bezier(.2,.75,.25,1) 1s both}
+.home-banner-cta{min-width:144px;min-height:52px;opacity:0;transform:translateY(14px);animation:home-banner-button-in .4s cubic-bezier(.2,.75,.25,1) 1.8s both}
+.home-banner-shade{position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(6,13,40,.78) 0%,rgba(8,17,49,.62) 37%,rgba(8,17,49,.18) 70%,transparent 100%)}
+@keyframes home-banner-photo-settle{from{transform:scale(1.05)}to{transform:scale(1)}}
+@keyframes home-banner-heading-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes home-banner-button-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.home-banner.is-image-missing .home-banner-stage{min-height:clamp(360px,48vw,612px);display:grid;align-items:center}
+.home-banner.is-image-missing .home-banner-copy{position:relative;inset:auto;width:min(100%,760px);padding:40px clamp(24px,7.1vw,96px);animation:none;opacity:1;transform:none}
+.home-banner.is-image-missing .home-banner-copy h1,.home-banner.is-image-missing .home-banner-cta{animation:none;opacity:1;transform:none}
+@media(max-width:760px){.home-banner-stage{width:100%;display:flex;flex-direction:column}.home-banner-copy{position:relative;inset:auto;width:100%;max-width:none;padding:25px clamp(20px,5vw,34px) 23px;gap:18px}.home-banner-copy h1{font-size:clamp(2.15rem,8.2vw,3rem);max-width:13ch}.home-banner-photo{order:1}.home-banner-shade{display:none}.home-banner.is-image-missing .home-banner-stage{min-height:360px}.home-banner.is-image-missing .home-banner-copy{padding:28px clamp(20px,5vw,34px)}}
+@media(prefers-reduced-motion:reduce){.brand-motion-enter,.brand-motion-pulse,.home-banner-photo,.home-banner-copy h1,.home-banner-cta{animation:none!important;opacity:1;transform:none}}
